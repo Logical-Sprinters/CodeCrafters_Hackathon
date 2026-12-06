@@ -1,0 +1,226 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>BriefReady — System States</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'tint-peach': '#FFDBD0',
+        'tint-sky': '#F1DCCD',
+        'tint-butter': '#F7E8C4',
+        'tint-mint': '#D6EFE0',
+        'unclear-badge': '#C98E38',
+        'on-unclear-badge': '#201B16',
+        'neu-shadow-light': '#FFFFFF',
+        'neu-shadow-dark': '#D7C3B5',
+        'light-base': '#F7ECE4',
+        'light-on-base': '#201B16',
+        'light-surface': '#FFF8F5',
+        'light-on-surface': '#201B16',
+        'light-on-surface-muted': '#57423C',
+        'light-paper': '#FDF7F2',
+        'light-on-paper': '#201B16',
+        'light-primary': '#882907',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-soft': '#FFDBD0',
+        'light-on-primary-soft': '#3A0A00',
+        'light-confirmed': '#D6EFE0',
+        'light-on-confirmed': '#1B5E3F',
+        'light-unclear': '#F7E8C4',
+        'light-on-unclear': '#6B4E1B',
+        'light-missing': '#F6DFDC',
+        'light-on-missing': '#8F3A36',
+        'light-outline': '#8B716A',
+        'dark-base': '#17120E',
+        'dark-on-base': '#EBE0D9',
+        'dark-surface': '#241F1A',
+        'dark-on-surface': '#EBE0D9',
+        'dark-on-surface-muted': '#C5B2A4',
+        'dark-paper': '#2B241E',
+        'dark-on-paper': '#EBE0D9',
+        'dark-primary': '#FFB59F',
+        'dark-on-primary': '#5E1700',
+        'dark-primary-soft': '#5E1700',
+        'dark-on-primary-soft': '#FFDBD0',
+        'dark-confirmed': '#075133',
+        'dark-on-confirmed': '#92D5AD',
+        'dark-unclear': '#4A3408',
+        'dark-on-unclear': '#FFD67A',
+        'dark-missing': '#690005',
+        'dark-on-missing': '#FFB4AB',
+        'dark-outline': '#A68B83',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '14px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Bodoni Moda"', 'sans-serif'],
+        'headline': ['"Bodoni Moda"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'quote': ['"Gelasio"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-dial': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-dial-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-metric': ['40px', { lineHeight: '44px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-metric-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'quote-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'quote-sm': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '160ms',
+        'button-inflate': '250ms',
+        'sheet-enter': '320ms',
+        'marker-draw': '450ms',
+        'toast-slide': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'button-inflate': '0ms',
+        'sheet-enter': '0ms',
+        'marker-draw': '70ms',
+        'toast-slide': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'button-inflate': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'sheet-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'marker-draw': 'cubic-bezier(0.25, 1, 0.5, 1)',
+        'toast-slide': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,600;0,6..96,700;1,6..96,400&amp;family=Gelasio:ital,wght@0,400;0,500;1,400&amp;family=Raleway:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .glass-banner {
+      background: rgba(246, 248, 251, 0.86);
+      backdrop-filter: blur(24px);
+      -webkit-backdrop-filter: blur(24px);
+      border: 1px solid rgba(255, 255, 255, 0.85);
+    }
+    .neu-well { box-shadow: inset 3px 3px 7px #BFC9D9, inset -3px -3px 7px #FFFFFF; }
+    .clay-object {
+      box-shadow: 0 12px 24px -8px rgba(14, 27, 51, 0.2), inset 0 2px 4px rgba(255, 255, 255, 0.65);
+    }
+  </style>
+</head>
+<body class="bg-light-base text-light-on-base font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-light-base flex flex-col pb-2xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <header class="px-page-margin pt-lg pb-md flex items-center gap-sm">
+      <a href="../settings-tab/SettingsTab.html" aria-label="Back to settings" class="w-[44px] h-[44px] rounded-full flex items-center justify-center text-light-on-base">
+        <span class="material-symbols-outlined text-[22px]">arrow_back</span>
+      </a>
+      <h1 data-design-text-token="headline-md" class="font-headline text-headline-md text-light-on-base">System states</h1>
+    </header>
+
+    <main class="px-page-margin flex flex-col gap-lg">
+      <!-- 1. Input too long -->
+      <section class="rounded-lg bg-light-surface p-lg flex flex-col gap-sm">
+        <span class="font-label text-label-sm text-light-on-surface-muted">1. Input too long</span>
+        <div class="rounded-md bg-light-unclear/80 border border-unclear-badge p-md flex items-start gap-sm">
+          <span class="material-symbols-outlined text-[20px] text-light-on-unclear">warning</span>
+          <p class="font-body text-body-sm text-light-on-unclear">Limit reached. Trim the message or split it into two requests.</p>
+        </div>
+        <div class="neu-well rounded-md bg-light-base p-md flex justify-end">
+          <span class="font-label text-label-sm text-light-on-unclear tabular-nums">20,000 / 20,000</span>
+        </div>
+      </section>
+
+      <!-- 2. Nothing to analyse -->
+      <section class="rounded-lg bg-light-surface p-lg flex flex-col gap-sm">
+        <span class="font-label text-label-sm text-light-on-surface-muted">2. Nothing to analyse</span>
+        <div class="neu-well rounded-md bg-light-base p-md min-h-[72px] flex items-center">
+          <span class="font-body text-body-sm text-light-on-surface-muted">Paste a message to start.</span>
+        </div>
+        <button type="button" disabled class="min-h-11 rounded-full bg-light-base text-light-on-surface-muted font-label text-label-md cursor-not-allowed">
+          Analyse request
+        </button>
+      </section>
+
+      <!-- 3. Could not analyse -->
+      <section class="rounded-lg bg-light-surface p-lg flex flex-col items-center text-center gap-md">
+        <span class="font-label text-label-sm text-light-on-surface-muted self-start">3. Could not analyse</span>
+        <div class="clay-object w-[64px] h-[64px] rounded-lg bg-tint-peach text-light-on-missing flex items-center justify-center">
+          <span class="material-symbols-outlined text-[32px]">description</span>
+        </div>
+        <p class="font-body text-body-md text-light-on-surface">That text could not be read. Remove special formatting and analyse again.</p>
+        <a href="../new-request/NewRequest.html" class="min-h-[44px] px-xl rounded-full bg-light-primary text-light-on-primary font-label text-label-md inline-flex items-center justify-center">
+          Try again
+        </a>
+      </section>
+
+      <!-- 4. Offline -->
+      <section class="rounded-lg bg-light-surface p-lg flex flex-col gap-sm">
+        <span class="font-label text-label-sm text-light-on-surface-muted">4. Offline</span>
+        <div class="glass-banner rounded-full px-lg py-sm flex items-center gap-sm">
+          <span class="material-symbols-outlined text-[18px] text-light-on-confirmed">cloud_off</span>
+          <span class="font-body text-body-sm text-light-on-surface">You&#39;re offline. Analysis still works on this device.</span>
+        </div>
+      </section>
+
+      <!-- 5. Copy blocked -->
+      <section class="rounded-lg bg-light-surface p-lg flex flex-col gap-sm">
+        <span class="font-label text-label-sm text-light-on-surface-muted">5. Copy blocked</span>
+        <div class="glass-banner rounded-full px-lg py-sm flex items-center gap-sm">
+          <span class="material-symbols-outlined text-[18px] text-light-on-unclear">content_copy</span>
+          <span class="font-body text-body-sm text-light-on-surface">Copy was blocked. Press and hold the text, then choose Copy.</span>
+        </div>
+      </section>
+
+      <!-- 6. Toasts -->
+      <section class="rounded-lg bg-light-surface p-lg flex flex-col gap-sm">
+        <span class="font-label text-label-sm text-light-on-surface-muted">6. Toasts</span>
+        <div class="flex flex-wrap gap-sm">
+          <span class="glass-banner rounded-full px-md py-xs font-label text-label-sm text-light-on-surface inline-flex items-center gap-xs">
+            <span class="material-symbols-outlined text-[16px] text-light-on-confirmed">check_circle</span>
+            Copied
+          </span>
+          <span class="glass-banner rounded-full px-md py-xs font-label text-label-sm text-light-on-surface inline-flex items-center gap-xs">
+            <span class="material-symbols-outlined text-[16px] text-light-primary">link</span>
+            Link created
+          </span>
+          <span class="glass-banner rounded-full px-md py-xs font-label text-label-sm text-light-on-surface inline-flex items-center gap-sm">
+            <span>Request deleted</span>
+            <span class="text-light-primary">Undo</span>
+          </span>
+        </div>
+      </section>
+    </main>
+  </div>
+
+
+</body></html>

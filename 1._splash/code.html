@@ -1,0 +1,270 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>BriefReady — Splash</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'tint-peach': '#FFDBD0',
+        'tint-sky': '#F1DCCD',
+        'tint-butter': '#F7E8C4',
+        'tint-mint': '#D6EFE0',
+        'unclear-badge': '#C98E38',
+        'on-unclear-badge': '#201B16',
+        'neu-shadow-light': '#FFFFFF',
+        'neu-shadow-dark': '#D7C3B5',
+        'light-base': '#F7ECE4',
+        'light-on-base': '#201B16',
+        'light-surface': '#FFF8F5',
+        'light-on-surface': '#201B16',
+        'light-on-surface-muted': '#57423C',
+        'light-paper': '#FDF7F2',
+        'light-on-paper': '#201B16',
+        'light-primary': '#882907',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-soft': '#FFDBD0',
+        'light-on-primary-soft': '#3A0A00',
+        'light-confirmed': '#D6EFE0',
+        'light-on-confirmed': '#1B5E3F',
+        'light-unclear': '#F7E8C4',
+        'light-on-unclear': '#6B4E1B',
+        'light-missing': '#F6DFDC',
+        'light-on-missing': '#8F3A36',
+        'light-outline': '#8B716A',
+        'dark-base': '#17120E',
+        'dark-on-base': '#EBE0D9',
+        'dark-surface': '#241F1A',
+        'dark-on-surface': '#EBE0D9',
+        'dark-on-surface-muted': '#C5B2A4',
+        'dark-paper': '#2B241E',
+        'dark-on-paper': '#EBE0D9',
+        'dark-primary': '#FFB59F',
+        'dark-on-primary': '#5E1700',
+        'dark-primary-soft': '#5E1700',
+        'dark-on-primary-soft': '#FFDBD0',
+        'dark-confirmed': '#075133',
+        'dark-on-confirmed': '#92D5AD',
+        'dark-unclear': '#4A3408',
+        'dark-on-unclear': '#FFD67A',
+        'dark-missing': '#690005',
+        'dark-on-missing': '#FFB4AB',
+        'dark-outline': '#A68B83',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '14px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Bodoni Moda"', 'sans-serif'],
+        'headline': ['"Bodoni Moda"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'quote': ['"Gelasio"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-dial': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-dial-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-metric': ['40px', { lineHeight: '44px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-metric-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'quote-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'quote-sm': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '160ms',
+        'button-inflate': '250ms',
+        'sheet-enter': '320ms',
+        'marker-draw': '450ms',
+        'toast-slide': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'button-inflate': '0ms',
+        'sheet-enter': '0ms',
+        'marker-draw': '70ms',
+        'toast-slide': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'button-inflate': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'sheet-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'marker-draw': 'cubic-bezier(0.25, 1, 0.5, 1)',
+        'toast-slide': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,600;0,6..96,700;1,6..96,400&amp;family=Gelasio:ital,wght@0,400;0,500;1,400&amp;family=Raleway:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    @keyframes logoFloatIn {
+      0% { opacity: 1; transform: translateY(8px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes textReveal {
+      0% { opacity: 1; transform: translateY(6px); letter-spacing: 0.02em; }
+      100% { opacity: 1; transform: translateY(0); letter-spacing: -0.02em; }
+    }
+    @keyframes subReveal {
+      0% { opacity: 1; transform: translateY(4px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes domeRise {
+      0% { opacity: 0; transform: translateY(48px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    @keyframes hintFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+    .anim-logo { animation: logoFloatIn 700ms cubic-bezier(0.22, 1, 0.36, 1) 100ms both; }
+    .anim-title { animation: textReveal 800ms cubic-bezier(0.22, 1, 0.36, 1) 300ms both; }
+    .anim-sub { animation: subReveal 700ms cubic-bezier(0.22, 1, 0.36, 1) 520ms both; }
+    .dome-visible { animation: domeRise 750ms cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .hint-float { animation: hintFloat 2.2s ease-in-out infinite; }
+    .splash-dome {
+      background: radial-gradient(120% 100% at 50% 0%, rgba(255, 255, 255, 0.96) 0%, rgba(255, 248, 245, 0.88) 45%, rgba(247, 236, 228, 0.72) 100%);
+      box-shadow: 0 -24px 60px -12px rgba(136, 41, 7, 0.14), inset 0 2px 6px rgba(255, 255, 255, 0.95);
+      border-top: 1px solid rgba(255, 255, 255, 0.9);
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .anim-logo, .anim-title, .anim-sub, .dome-visible, .hint-float { animation: none; opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body class="bg-light-surface text-light-on-base font-body antialiased selection:bg-light-primary/20">
+  <main id="splash-stage" class="min-h-[884px] w-full max-w-[390px] mx-auto bg-light-surface flex flex-col justify-between relative overflow-hidden select-none touch-none" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Top safe spacer -->
+    <div class="pt-2xl px-xl"></div>
+
+    <!-- Center Unique Logo + Animated Editorial Copy -->
+    <div class="flex-1 flex flex-col items-center justify-center px-2xl pb-2xl text-center">
+      <!-- Unique BriefReady Logo Mark -->
+      <div class="anim-logo mb-lg">
+        <svg viewBox="0 0 88 88" class="w-[76px] h-[76px]" fill="none" xmlns="http://www.w3.org/2000/svg" aria-label="BriefReady logo">
+          <defs>
+            <linearGradient id="terraLogoGrad" x1="10" y1="8" x2="78" y2="80" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#B84A27"></stop>
+              <stop offset="55%" stop-color="#882907"></stop>
+              <stop offset="100%" stop-color="#471405"></stop>
+            </linearGradient>
+          </defs>
+          <!-- Soft rounded squircle tile -->
+          <rect x="6" y="6" width="76" height="76" rx="22" fill="url(#terraLogoGrad)"></rect>
+          <!-- Folded brief corner & editorial markup lines -->
+          <path d="M27 25H49L61 37V61C61 62.6569 59.6569 64 58 64H27C25.3431 64 24 62.6569 24 61V28C24 26.3431 25.3431 25 27 25Z" fill="#FFF8F5" fill-opacity="0.96"></path>
+          <path d="M49 25V34C49 35.6569 50.3431 37 52 37H61L49 25Z" fill="#FFDBD0"></path>
+          <!-- Three signature BriefReady markup ticks -->
+          <path d="M31 44L34.5 47.5L41 40.5" stroke="#003921" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"></path>
+          <line x1="45" y1="44" x2="54" y2="44" stroke="#882907" stroke-width="2.6" stroke-linecap="round"></line>
+          <line x1="31" y1="53.5" x2="49" y2="53.5" stroke="#D98A16" stroke-width="2.6" stroke-linecap="round"></line>
+        </svg>
+      </div>
+
+      <!-- Animated Text -->
+      <h1 data-design-text-token="headline-lg" class="anim-title font-headline text-headline-lg text-light-on-base text-balance">
+        BriefReady
+      </h1>
+      <p data-design-text-token="body-md" class="anim-sub font-body text-body-md text-light-on-surface-muted text-pretty mt-sm max-w-[260px]">
+        A calmer way to turn messy client messages into clear briefs.
+      </p>
+
+      <!-- Subtle 2s loading dots (fades out when swipe dome appears) -->
+      <div id="loading-dots" class="mt-xl flex items-center gap-xs transition-opacity duration-300">
+        <span class="w-2 h-2 rounded-full bg-light-primary/40 animate-pulse"></span>
+        <span class="w-2 h-2 rounded-full bg-light-primary/70 animate-pulse" style="animation-delay: 180ms;"></span>
+        <span class="w-2 h-2 rounded-full bg-light-primary animate-pulse" style="animation-delay: 360ms;"></span>
+      </div>
+    </div>
+
+    <!-- Curved Translucent Dome + "Swipe up to enter" (reveals after 2s) -->
+    <div id="swipe-dome" role="button" tabindex="0" aria-label="Swipe up to enter" onclick="enterApp()" class="hidden w-[130%] -ml-[15%] h-[180px] rounded-t-[100%] splash-dome flex flex-col items-center justify-center gap-sm pt-md pb-xl cursor-pointer z-20">
+      <span class="material-symbols-outlined text-[20px] text-light-on-surface-muted hint-float" aria-hidden="true">keyboard_arrow_up</span>
+      <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-surface-muted tracking-tight">
+        Swipe up to enter
+      </span>
+    </div>
+  </main>
+
+  <script>
+    let readyToSwipe = false;
+    let startY = null;
+
+    // Reveal "Swipe up to enter" dome after 2 seconds
+    setTimeout(() => {
+      readyToSwipe = true;
+      const dots = document.getElementById('loading-dots');
+      const dome = document.getElementById('swipe-dome');
+      if (dots) dots.classList.add('opacity-0');
+      if (dome) {
+        dome.classList.remove('hidden');
+        dome.classList.add('dome-visible');
+      }
+    }, 2000);
+
+    function enterApp() {
+      if (!readyToSwipe) return;
+      const stage = document.getElementById('splash-stage');
+      stage.style.transition = 'opacity 280ms ease-out, transform 280ms ease-out';
+      stage.style.opacity = '0';
+      stage.style.transform = 'translateY(-18px)';
+      setTimeout(() => {
+        window.location.href = '../onboarding/Onboarding.html';
+      }, 240);
+    }
+
+    const stage = document.getElementById('splash-stage');
+    stage.addEventListener('pointerdown', (e) => {
+      startY = e.clientY;
+    });
+    stage.addEventListener('pointermove', (e) => {
+      if (startY === null || !readyToSwipe) return;
+      if (startY - e.clientY > 44) {
+        startY = null;
+        enterApp();
+      }
+    });
+    stage.addEventListener('pointerup', () => { startY = null; });
+    stage.addEventListener('touchstart', (e) => {
+      if (e.touches[0]) startY = e.touches[0].clientY;
+    }, { passive: true });
+    stage.addEventListener('touchmove', (e) => {
+      if (startY === null || !readyToSwipe || !e.touches[0]) return;
+      if (startY - e.touches[0].clientY > 44) {
+        startY = null;
+        enterApp();
+      }
+    }, { passive: true });
+  </script>
+
+
+</body></html>

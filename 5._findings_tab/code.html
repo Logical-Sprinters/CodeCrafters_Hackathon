@@ -1,0 +1,328 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>BriefReady — Findings Tab</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'tint-peach': '#FFDBD0',
+        'tint-sky': '#F1DCCD',
+        'tint-butter': '#F7E8C4',
+        'tint-mint': '#D6EFE0',
+        'unclear-badge': '#C98E38',
+        'on-unclear-badge': '#201B16',
+        'neu-shadow-light': '#FFFFFF',
+        'neu-shadow-dark': '#D7C3B5',
+        'light-base': '#F7ECE4',
+        'light-on-base': '#201B16',
+        'light-surface': '#FFF8F5',
+        'light-on-surface': '#201B16',
+        'light-on-surface-muted': '#57423C',
+        'light-paper': '#FDF7F2',
+        'light-on-paper': '#201B16',
+        'light-primary': '#882907',
+        'light-on-primary': '#FFFFFF',
+        'light-primary-soft': '#FFDBD0',
+        'light-on-primary-soft': '#3A0A00',
+        'light-confirmed': '#D6EFE0',
+        'light-on-confirmed': '#1B5E3F',
+        'light-unclear': '#F7E8C4',
+        'light-on-unclear': '#6B4E1B',
+        'light-missing': '#F6DFDC',
+        'light-on-missing': '#8F3A36',
+        'light-outline': '#8B716A',
+        'dark-base': '#17120E',
+        'dark-on-base': '#EBE0D9',
+        'dark-surface': '#241F1A',
+        'dark-on-surface': '#EBE0D9',
+        'dark-on-surface-muted': '#C5B2A4',
+        'dark-paper': '#2B241E',
+        'dark-on-paper': '#EBE0D9',
+        'dark-primary': '#FFB59F',
+        'dark-on-primary': '#5E1700',
+        'dark-primary-soft': '#5E1700',
+        'dark-on-primary-soft': '#FFDBD0',
+        'dark-confirmed': '#075133',
+        'dark-on-confirmed': '#92D5AD',
+        'dark-unclear': '#4A3408',
+        'dark-on-unclear': '#FFD67A',
+        'dark-missing': '#690005',
+        'dark-on-missing': '#FFB4AB',
+        'dark-outline': '#A68B83',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'DEFAULT': '14px',
+        'md': '14px',
+        'lg': '20px',
+        'xl': '28px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        '2xl': '32px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Bodoni Moda"', 'sans-serif'],
+        'headline': ['"Bodoni Moda"', 'sans-serif'],
+        'title': ['"Raleway"', 'sans-serif'],
+        'body': ['"Raleway"', 'sans-serif'],
+        'label': ['"Raleway"', 'sans-serif'],
+        'quote': ['"Gelasio"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-dial': ['64px', { lineHeight: '68px', letterSpacing: '-1.5px', fontWeight: '700' }],
+        'display-dial-mobile': ['32px', { lineHeight: '36px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-metric': ['40px', { lineHeight: '44px', letterSpacing: '-1px', fontWeight: '700' }],
+        'display-metric-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '600' }],
+        'headline-md': ['24px', { lineHeight: '30px', letterSpacing: '-0.3px', fontWeight: '600' }],
+        'headline-sm': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['13px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-md': ['14px', { lineHeight: '18px', letterSpacing: '0px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+        'quote-lg': ['17px', { lineHeight: '27px', letterSpacing: '0px', fontWeight: '400' }],
+        'quote-sm': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'state-change': '160ms',
+        'button-inflate': '250ms',
+        'sheet-enter': '320ms',
+        'marker-draw': '450ms',
+        'toast-slide': '240ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'button-inflate': '0ms',
+        'sheet-enter': '0ms',
+        'marker-draw': '70ms',
+        'toast-slide': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'button-inflate': 'cubic-bezier(0.34, 1.56, 0.64, 1)',
+        'sheet-enter': 'cubic-bezier(0.22, 1, 0.36, 1)',
+        'marker-draw': 'cubic-bezier(0.25, 1, 0.5, 1)',
+        'toast-slide': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,600;0,6..96,700;1,6..96,400&amp;family=Gelasio:ital,wght@0,400;0,500;1,400&amp;family=Raleway:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    .elevated-card {
+      border: 1px solid rgba(32, 27, 22, 0.07);
+      box-shadow: 0 8px 24px -8px rgba(32, 27, 22, 0.08), 0 2px 6px rgba(32, 27, 22, 0.03);
+    }
+    .terra-card {
+      background: linear-gradient(145deg, #B84A27 0%, #882907 52%, #471405 100%);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      box-shadow: 0 18px 34px -10px rgba(71, 20, 5, 0.36), inset 0 1px 1px rgba(255, 255, 255, 0.28);
+    }
+  </style>
+</head>
+<body class="bg-light-base text-light-on-base font-body antialiased">
+  <div class="min-h-[884px] w-full max-w-[390px] mx-auto bg-light-base flex flex-col pb-2xl" data-stitch-vh="min-h-[884px]===min-h-screen">
+    <!-- Image 3 Style Top Header + Minimal Text Tabs -->
+    <header class="sticky top-0 z-20 bg-light-surface/95 backdrop-blur-md px-page-margin pt-md pb-sm flex flex-col gap-sm border-b border-light-outline/10">
+      <div class="flex items-center justify-between gap-sm">
+        <a href="../new-request/NewRequest.html" aria-label="Back to requests" class="w-[44px] h-[44px] rounded-full flex items-center justify-center text-light-on-base">
+          <span class="material-symbols-outlined text-[22px]">arrow_back</span>
+        </a>
+        <h1 data-design-text-token="headline-sm" class="font-headline text-headline-sm text-light-on-base flex-1 text-center">
+          Bakery website
+        </h1>
+        <a href="../readiness-sheet/ReadinessSheet.html" aria-label="Open readiness dial 2 of 9" class="min-h-[44px] px-sm rounded-full flex items-center gap-xs text-light-on-base">
+          <span class="w-[8px] h-[8px] rounded-full bg-light-on-confirmed"></span>
+          <span data-design-text-token="label-md" class="font-label text-label-md text-light-on-base tabular-nums">2/9</span>
+        </a>
+      </div>
+
+      <nav aria-label="Request sections" class="flex items-center justify-center gap-lg pt-xs">
+        <a href="../request-tab/RequestTab.html" class="font-title text-label-md text-light-on-surface-muted pb-xs">Request</a>
+        <a href="../findings-tab/FindingsTab.html" aria-current="page" class="font-title text-label-md font-bold text-light-on-base pb-xs">Findings</a>
+        <a href="../questions-tab/QuestionsTab.html" class="font-title text-label-md text-light-on-surface-muted pb-xs">Questions</a>
+        <a href="../brief-tab/BriefTab.html" class="font-title text-label-md text-light-on-surface-muted pb-xs">Brief</a>
+      </nav>
+    </header>
+
+    <main class="px-page-margin pt-lg flex flex-col gap-lg">
+      <!-- Image 1 Glossy Terracotta Summary Hero Card -->
+      <section aria-label="Findings summary" class="terra-card rounded-lg p-lg text-white flex flex-col gap-md">
+        <div class="flex items-start justify-between gap-sm">
+          <div class="px-md py-xs rounded-md bg-black/25 flex items-center gap-lg">
+            <button type="button" onclick="filterFindings(&#39;confirmed&#39;)" class="text-left">
+              <span class="font-label text-label-sm text-white/75 block">Confirmed</span>
+              <span class="font-title text-title-md text-white tabular-nums">2</span>
+            </button>
+            <button type="button" onclick="filterFindings(&#39;unclear&#39;)" class="text-left">
+              <span class="font-label text-label-sm text-white/75 block">Unclear</span>
+              <span class="font-title text-title-md text-white tabular-nums">6</span>
+            </button>
+            <button type="button" onclick="filterFindings(&#39;missing&#39;)" class="text-left">
+              <span class="font-label text-label-sm text-white/75 block">Missing</span>
+              <span class="font-title text-title-md text-white tabular-nums">9</span>
+            </button>
+          </div>
+          <span class="material-symbols-outlined text-[22px] text-white/90">analytics</span>
+        </div>
+        <div>
+          <h2 class="font-title text-headline-sm text-white">17 markup findings</h2>
+          <p class="font-body text-body-sm text-white/85">Tap any category above or filter below to inspect client quotes.</p>
+        </div>
+      </section>
+
+      <!-- Filter Chips -->
+      <div class="flex items-center gap-sm overflow-x-auto pb-xs">
+        <button type="button" onclick="filterFindings(&#39;all&#39;)" id="chip-all" class="min-h-10 px-lg py-xs rounded-full bg-light-primary text-light-on-primary font-label text-label-sm shrink-0">All</button>
+        <button type="button" onclick="filterFindings(&#39;confirmed&#39;)" id="chip-confirmed" class="min-h-10 px-lg py-xs rounded-full bg-light-surface text-light-on-surface font-label text-label-sm shrink-0">Confirmed</button>
+        <button type="button" onclick="filterFindings(&#39;unclear&#39;)" id="chip-unclear" class="min-h-10 px-lg py-xs rounded-full bg-light-surface text-light-on-surface font-label text-label-sm shrink-0">Unclear</button>
+        <button type="button" onclick="filterFindings(&#39;missing&#39;)" id="chip-missing" class="min-h-10 px-lg py-xs rounded-full bg-light-surface text-light-on-surface font-label text-label-sm shrink-0">Missing</button>
+      </div>
+
+      <!-- Image 2 Style Clean Sans-Serif Cards -->
+      <section id="findings-list" class="flex flex-col gap-md">
+        <!-- Confirmed 1 -->
+        <article data-status="confirmed" class="finding-card elevated-card rounded-lg bg-light-surface p-lg flex items-start justify-between gap-md">
+          <div class="flex flex-col gap-xs min-w-0">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Deliverable</h3>
+            <div class="flex items-center gap-xs flex-wrap">
+              <span class="material-symbols-outlined text-[15px] text-light-on-confirmed" aria-hidden="true">check_circle</span>
+              <span class="px-sm py-0.5 rounded-full bg-light-confirmed text-light-on-confirmed font-label text-label-sm">Confirmed</span>
+              <span class="font-body text-body-sm text-light-on-surface-muted">Core scope · Line 1</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-muted flex items-center gap-xs mt-xs">
+              <span class="material-symbols-outlined text-[14px] shrink-0" aria-hidden="true">format_quote</span>
+              <span>modern website for our bakery</span>
+            </p>
+          </div>
+          <span class="w-9 h-9 rounded-full bg-light-base text-light-on-surface flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]">bookmark</span>
+          </span>
+        </article>
+
+        <!-- Confirmed 2 -->
+        <article data-status="confirmed" class="finding-card elevated-card rounded-lg bg-light-surface p-lg flex items-start justify-between gap-md">
+          <div class="flex flex-col gap-xs min-w-0">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Features</h3>
+            <div class="flex items-center gap-xs flex-wrap">
+              <span class="material-symbols-outlined text-[15px] text-light-on-confirmed" aria-hidden="true">check_circle</span>
+              <span class="px-sm py-0.5 rounded-full bg-light-confirmed text-light-on-confirmed font-label text-label-sm">Confirmed</span>
+              <span class="font-body text-body-sm text-light-on-surface-muted">E-commerce · Line 2</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-muted flex items-center gap-xs mt-xs">
+              <span class="material-symbols-outlined text-[14px] shrink-0" aria-hidden="true">format_quote</span>
+              <span>order cakes online</span>
+            </p>
+          </div>
+          <span class="w-9 h-9 rounded-full bg-light-base text-light-on-surface flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]">bookmark</span>
+          </span>
+        </article>
+
+        <!-- Unclear 1 -->
+        <article data-status="unclear" class="finding-card elevated-card rounded-lg bg-light-surface p-lg flex items-start justify-between gap-md">
+          <div class="flex flex-col gap-xs min-w-0">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Timeline</h3>
+            <div class="flex items-center gap-xs flex-wrap">
+              <span class="material-symbols-outlined text-[15px] text-light-on-unclear" aria-hidden="true">schedule</span>
+              <span class="px-sm py-0.5 rounded-full bg-light-unclear text-light-on-unclear font-label text-label-sm">Unclear</span>
+              <span class="font-body text-body-sm text-light-on-surface-muted">&#34;ASAP&#34; · P1 blocker</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-muted flex items-center gap-xs mt-xs">
+              <span class="material-symbols-outlined text-[14px] shrink-0" aria-hidden="true">help_outline</span>
+              <span>No date given</span>
+            </p>
+          </div>
+          <a href="../questions-tab/QuestionsTab.html" aria-label="Add question for Timeline" class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]">add</span>
+          </a>
+        </article>
+
+        <!-- Unclear 2 -->
+        <article data-status="unclear" class="finding-card elevated-card rounded-lg bg-light-surface p-lg flex items-start justify-between gap-md">
+          <div class="flex flex-col gap-xs min-w-0">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Look and feel</h3>
+            <div class="flex items-center gap-xs flex-wrap">
+              <span class="material-symbols-outlined text-[15px] text-light-on-unclear" aria-hidden="true">palette</span>
+              <span class="px-sm py-0.5 rounded-full bg-light-unclear text-light-on-unclear font-label text-label-sm">Unclear</span>
+              <span class="font-body text-body-sm text-light-on-surface-muted">&#34;modern&#34;, &#34;premium&#34; · P3</span>
+            </div>
+            <p class="font-body text-body-sm text-light-on-surface-muted flex items-center gap-xs mt-xs">
+              <span class="material-symbols-outlined text-[14px] shrink-0" aria-hidden="true">help_outline</span>
+              <span>No visual references attached</span>
+            </p>
+          </div>
+          <a href="../questions-tab/QuestionsTab.html" aria-label="Add question for Look and feel" class="w-9 h-9 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]">add</span>
+          </a>
+        </article>
+
+        <!-- Missing 1 -->
+        <article data-status="missing" class="finding-card rounded-lg border-2 border-dashed border-light-on-missing/40 bg-light-surface/70 p-lg flex items-start justify-between gap-md">
+          <div class="flex flex-col gap-xs min-w-0">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Pages</h3>
+            <div class="flex items-center gap-xs flex-wrap">
+              <span class="material-symbols-outlined text-[15px] text-light-on-missing" aria-hidden="true">cancel</span>
+              <span class="px-sm py-0.5 rounded-full bg-light-missing text-light-on-missing font-label text-label-sm">To be confirmed</span>
+              <span class="font-body text-body-sm text-light-on-surface-muted">Not mentioned</span>
+            </div>
+          </div>
+          <a href="../questions-tab/QuestionsTab.html" aria-label="Add question for Pages" class="w-9 h-9 rounded-full bg-light-base text-light-on-surface-muted flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]">add</span>
+          </a>
+        </article>
+
+        <!-- Missing 2 -->
+        <article data-status="missing" class="finding-card rounded-lg border-2 border-dashed border-light-on-missing/40 bg-light-surface/70 p-lg flex items-start justify-between gap-md">
+          <div class="flex flex-col gap-xs min-w-0">
+            <h3 data-design-text-token="title-md" class="font-title text-title-md text-light-on-surface">Hosting and platform</h3>
+            <div class="flex items-center gap-xs flex-wrap">
+              <span class="material-symbols-outlined text-[15px] text-light-on-missing" aria-hidden="true">cancel</span>
+              <span class="px-sm py-0.5 rounded-full bg-light-missing text-light-on-missing font-label text-label-sm">To be confirmed</span>
+              <span class="font-body text-body-sm text-light-on-surface-muted">Not mentioned</span>
+            </div>
+          </div>
+          <a href="../questions-tab/QuestionsTab.html" aria-label="Add question for Hosting" class="w-9 h-9 rounded-full bg-light-base text-light-on-surface-muted flex items-center justify-center shrink-0">
+            <span class="material-symbols-outlined text-[18px]">add</span>
+          </a>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script>
+    function filterFindings(status) {
+      document.querySelectorAll('.finding-card').forEach(card => {
+        const match = status === 'all' || card.dataset.status === status;
+        card.classList.toggle('hidden', !match);
+      });
+      ['all', 'confirmed', 'unclear', 'missing'].forEach(key => {
+        const el = document.getElementById('chip-' + key);
+        const active = key === status;
+        el.classList.toggle('bg-light-primary', active);
+        el.classList.toggle('text-light-on-primary', active);
+        el.classList.toggle('bg-light-surface', !active);
+        el.classList.toggle('text-light-on-surface', !active);
+      });
+    }
+  </script>
+
+
+</body></html>
