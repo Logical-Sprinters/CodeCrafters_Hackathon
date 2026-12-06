@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BriefReady — Radar</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,600&amp;family=Gelasio:ital,wght@0,400;0,500;1,400&amp;family=Raleway:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-tint": "#a43d1b",
+            "on-primary-container": "#ffa286",
+            "primary-fixed-dim": "#ffb59f",
+            "on-secondary-container": "#795e56",
+            "tertiary-fixed": "#d7e2ff",
+            "secondary-fixed": "#ffdbd0",
+            "surface": "#fff8f4",
+            "on-secondary-fixed-variant": "#594139",
+            "inverse-surface": "#352f2a",
+            "inverse-primary": "#ffb59f",
+            "on-secondary": "#ffffff",
+            "on-tertiary-fixed-variant": "#004491",
+            "surface-dim": "#e3d8d0",
+            "on-error": "#ffffff",
+            "tertiary": "#00326d",
+            "surface-container-high": "#f1e6de",
+            "on-tertiary-container": "#98baff",
+            "outline-variant": "#dec0b8",
+            "surface-bright": "#fff8f4",
+            "on-tertiary-fixed": "#001a40",
+            "secondary-fixed-dim": "#e1bfb5",
+            "surface-variant": "#ebe1d9",
+            "primary": "#641800",
+            "inverse-on-surface": "#faefe7",
+            "error": "#ba1a1a",
+            "secondary-container": "#ffdbd0",
+            "primary-fixed": "#ffdbd0",
+            "surface-container-low": "#fdf2ea",
+            "on-secondary-fixed": "#2a1711",
+            "secondary": "#735850",
+            "primary-container": "#882907",
+            "on-primary": "#ffffff",
+            "surface-container-highest": "#ebe1d9",
+            "on-primary-fixed-variant": "#832604",
+            "on-tertiary": "#ffffff",
+            "on-surface-variant": "#57423c",
+            "surface-container-lowest": "#ffffff",
+            "outline": "#8b716a",
+            "surface-container": "#f7ece4",
+            "on-background": "#201b16",
+            "tertiary-container": "#004898",
+            "error-container": "#ffdad6",
+            "tertiary-fixed-dim": "#acc7ff",
+            "on-error-container": "#93000a",
+            "background": "#fff8f4",
+            "on-primary-fixed": "#3a0a00",
+            "on-surface": "#201b16"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-lg": "1.5rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2.5rem",
+            "margin": "3rem",
+            "space-xs": "0.25rem",
+            "gutter": "1.5rem"
+          },
+          "fontFamily": {
+            "body-md": ["Raleway"],
+            "quote-client": ["Gelasio"],
+            "display-xl": ["Bodoni Moda"],
+            "label-sm": ["Raleway"],
+            "quote-editorial": ["Gelasio"],
+            "headline-lg": ["Bodoni Moda"],
+            "body-sm": ["Raleway"],
+            "body-lg": ["Raleway"],
+            "label-md": ["Raleway"],
+            "headline-md": ["Bodoni Moda"],
+            "headline-sm": ["Bodoni Moda"],
+            "label-lg": ["Raleway"]
+          },
+          "fontSize": {
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "quote-client": ["15px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "display-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "quote-editorial": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "500" }],
+            "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "headline-sm": ["22px", { "lineHeight": "30px", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+      vertical-align: middle;
+    }
+    .paper-grain {
+      background-image: radial-gradient(rgba(139, 113, 106, 0.05) 1px, transparent 0);
+      background-size: 16px 16px;
+    }
+    .warm-card-shadow {
+      box-shadow: 0 8px 28px -6px rgba(215, 195, 181, 0.45);
+    }
+  </style>
+</head>
+<body class="bg-surface-container text-on-surface antialiased min-h-screen flex justify-center">
+<div class="w-full max-w-[1440px] min-h-screen flex bg-surface-container">
+<!-- Left Sidebar (248px) -->
+<aside class="w-[248px] shrink-0 bg-surface border-r border-outline/20 flex flex-col justify-between py-space-lg px-space-md">
+<div class="flex flex-col gap-space-lg">
+<!-- Brand & Primary CTA -->
+<div class="px-space-sm flex flex-col gap-space-md">
+<a class="font-headline-sm text-headline-sm text-on-surface tracking-tight" href="#">BriefReady</a>
+<button class="w-full bg-primary-container text-on-primary font-label-lg text-label-lg rounded-full py-2.5 px-space-md flex items-center justify-center gap-space-xs hover:bg-primary transition-colors duration-200 active:scale-95" type="button">
+<span>+ New request</span>
+</button>
+</div>
+<!-- Primary Navigation -->
+<nav aria-label="Main navigation" class="flex flex-col gap-1">
+<a class="flex items-center gap-space-sm px-space-sm py-2.5 rounded-lg text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">note_add</span>
+<span>New request</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-sm py-2.5 rounded-lg text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">history</span>
+<span>History</span>
+</a>
+<a aria-current="page" class="flex items-center gap-space-sm px-space-sm py-2.5 rounded-lg bg-primary-fixed/50 text-primary-container font-label-lg text-label-lg border-l-2 border-primary-container" href="#">
+<span class="material-symbols-outlined">radar</span>
+<span>Radar</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-sm py-2.5 rounded-lg text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-low hover:text-on-surface transition-colors duration-150" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+<!-- Recent Section -->
+<div class="px-space-sm pt-space-md border-t border-outline/20 flex flex-col gap-space-sm">
+<h2 class="font-label-md text-label-md text-on-surface-variant">Recent</h2>
+<ul class="flex flex-col gap-space-sm">
+<li>
+<a class="group flex flex-col py-1" href="#">
+<span class="font-body-md text-body-md text-on-surface group-hover:text-primary-container transition-colors">Bakery website</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Waiting 2/9</span>
+</a>
+</li>
+<li>
+<a class="group flex flex-col py-1" href="#">
+<span class="font-body-md text-body-md text-on-surface group-hover:text-primary-container transition-colors">Logo refresh</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Brief ready 8/9</span>
+</a>
+</li>
+<li>
+<a class="group flex flex-col py-1" href="#">
+<span class="font-body-md text-body-md text-on-surface group-hover:text-primary-container transition-colors">Saturday market poster</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant">Agreed 9/9</span>
+</a>
+</li>
+</ul>
+</div>
+</div>
+<!-- User Row -->
+<div class="pt-space-md border-t border-outline/20 px-space-sm flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-fixed flex items-center justify-center font-label-md text-label-md shrink-0">
+          EV
+        </div>
+<div class="flex flex-col min-w-0">
+<span class="font-body-sm text-body-sm text-on-surface truncate">Elena Vance · Design Lead</span>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 paper-grain px-margin py-space-xl overflow-y-auto">
+<div class="max-w-[1120px] mx-auto flex flex-col gap-space-xl">
+<!-- Page Header -->
+<header class="flex flex-col gap-space-xs">
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Radar</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Check a new message against the agreed brief.</p>
+</header>
+<!-- Asymmetric 5/7 Grid -->
+<div class="grid grid-cols-12 gap-gutter items-start">
+<!-- Left Column (5 cols): Selected Brief -->
+<section class="col-span-5 bg-surface rounded-[20px] border border-outline/20 p-space-lg warm-card-shadow flex flex-col gap-space-lg">
+<div class="flex flex-col gap-space-sm">
+<label class="font-label-md text-label-md text-on-surface-variant" for="brief-select">Selected brief</label>
+<div class="relative">
+<select class="w-full appearance-none bg-surface border border-outline/20 rounded-[14px] px-space-md py-3 pr-10 font-body-md text-body-md text-on-surface focus:outline-none focus:border-primary-container focus:ring-0 cursor-pointer" id="brief-select">
+<option selected="" value="bakery">Bakery website</option>
+<option value="logo">Logo refresh</option>
+<option value="poster">Saturday market poster</option>
+</select>
+<span class="material-symbols-outlined pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-on-surface-variant">expand_more</span>
+</div>
+</div>
+<!-- Meta Line -->
+<div class="flex items-center gap-space-xs text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined text-primary-container">check_circle</span>
+<span>Agreed 12 Nov · Score 9/9 · verified</span>
+</div>
+<!-- Mini List of Agreed Items -->
+<ul class="flex flex-col divide-y divide-outline/20 border-t border-outline/20">
+<li class="py-space-md font-body-md text-body-md text-on-surface">5 pages</li>
+<li class="py-space-md font-body-md text-body-md text-on-surface">Online ordering</li>
+<li class="py-space-md font-body-md text-body-md text-on-surface">20 December</li>
+<li class="pt-space-md pb-1 font-body-md text-body-md text-on-surface">£2,500–£3,000</li>
+</ul>
+</section>
+<!-- Right Column (7 cols): New Message Paste Well -->
+<section class="col-span-7 bg-surface rounded-[20px] border border-outline/20 p-space-lg warm-card-shadow flex flex-col gap-space-lg">
+<div class="bg-surface-container-low paper-grain rounded-[14px] border border-outline/20 p-space-lg flex flex-col gap-space-md">
+<h2 class="font-label-md text-label-md text-on-surface-variant">New message from client</h2>
+<textarea aria-label="New message from client" class="w-full bg-transparent border-0 p-0 font-quote-client text-quote-client text-on-surface focus:ring-0 resize-none leading-relaxed" rows="6">Hey! Quick update — can we also add a blog and online payments for gift cards? And we actually need to launch 10 December now. Same 5 pages as before.</textarea>
+</div>
+<div class="flex items-center justify-start">
+<button class="bg-primary-container text-on-primary font-label-lg text-label-lg rounded-full py-3 px-space-lg hover:bg-primary transition-colors duration-200 active:scale-95" id="compare-btn" type="button">
+                Compare with brief
+              </button>
+</div>
+</section>
+</div>
+</div>
+</main>
+</div>
+</body></html>

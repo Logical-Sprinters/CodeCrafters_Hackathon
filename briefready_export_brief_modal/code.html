@@ -1,0 +1,354 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BriefReady — Export brief</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&amp;family=Gelasio:ital,wght@0,400..600;1,400..600&amp;family=Raleway:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-fixed": "#d7e2ff",
+            "surface-container-highest": "#ebe1d9",
+            "on-tertiary": "#ffffff",
+            "on-surface": "#201b16",
+            "surface-dim": "#e3d8d0",
+            "on-primary-fixed-variant": "#832604",
+            "secondary-container": "#ffdbd0",
+            "surface-container-lowest": "#ffffff",
+            "primary": "#641800",
+            "on-error": "#ffffff",
+            "error": "#ba1a1a",
+            "primary-fixed-dim": "#ffb59f",
+            "on-secondary": "#ffffff",
+            "error-container": "#ffdad6",
+            "background": "#fff8f4",
+            "surface": "#fff8f4",
+            "on-tertiary-fixed-variant": "#004491",
+            "outline": "#8b716a",
+            "surface-container-low": "#fdf2ea",
+            "on-primary-container": "#ffa286",
+            "inverse-primary": "#ffb59f",
+            "outline-variant": "#dec0b8",
+            "inverse-on-surface": "#faefe7",
+            "surface-variant": "#ebe1d9",
+            "surface-bright": "#fff8f4",
+            "on-background": "#201b16",
+            "tertiary-container": "#004898",
+            "on-secondary-fixed-variant": "#594139",
+            "on-tertiary-fixed": "#001a40",
+            "primary-fixed": "#ffdbd0",
+            "surface-container-high": "#f1e6de",
+            "surface-container": "#f7ece4",
+            "on-tertiary-container": "#98baff",
+            "secondary-fixed": "#ffdbd0",
+            "tertiary-fixed-dim": "#acc7ff",
+            "on-secondary-fixed": "#2a1711",
+            "secondary": "#735850",
+            "on-surface-variant": "#57423c",
+            "primary-container": "#882907",
+            "on-primary-fixed": "#3a0a00",
+            "tertiary": "#00326d",
+            "on-error-container": "#93000a",
+            "surface-tint": "#a43d1b",
+            "on-secondary-container": "#795e56",
+            "secondary-fixed-dim": "#e1bfb5",
+            "on-primary": "#ffffff",
+            "inverse-surface": "#352f2a"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xs": "0.25rem",
+            "margin": "3rem",
+            "space-sm": "0.5rem",
+            "space-xl": "2.5rem",
+            "space-md": "1rem",
+            "gutter": "1.5rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "label-md": ["Raleway"],
+            "quote-client": ["Gelasio"],
+            "label-lg": ["Raleway"],
+            "body-lg": ["Raleway"],
+            "quote-editorial": ["Gelasio"],
+            "display-xl": ["Bodoni Moda"],
+            "headline-md": ["Bodoni Moda"],
+            "label-sm": ["Raleway"],
+            "headline-lg": ["Bodoni Moda"],
+            "body-md": ["Raleway"],
+            "body-sm": ["Raleway"],
+            "headline-sm": ["Bodoni Moda"]
+          },
+          "fontSize": {
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "quote-client": ["15px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "quote-editorial": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "display-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "headline-sm": ["22px", { "lineHeight": "30px", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+      vertical-align: middle;
+    }
+    .paper-grain {
+      background-image: radial-gradient(rgba(139, 113, 106, 0.04) 1px, transparent 0);
+      background-size: 16px 16px;
+    }
+    .modal-shadow {
+      box-shadow: 0 24px 64px -12px rgba(215, 195, 181, 0.85), 0 8px 24px -6px rgba(139, 113, 106, 0.14);
+    }
+  </style>
+</head>
+<body class="bg-surface-container text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<!-- Background: Dimmed BriefReady Workspace (1440px Desktop) -->
+<div class="min-h-screen w-full max-w-[1440px] mx-auto flex bg-surface-container paper-grain relative overflow-hidden">
+<!-- 248px Left Sidebar -->
+<aside class="w-[248px] shrink-0 bg-surface border-r border-outline/20 flex flex-col justify-between py-space-lg px-space-md select-none">
+<div>
+<!-- Brand Wordmark -->
+<div class="px-space-sm mb-space-lg">
+<span class="font-headline-sm text-headline-sm text-on-surface tracking-tight">BriefReady</span>
+</div>
+<!-- Primary CTA -->
+<button class="w-full bg-primary-container text-on-primary rounded-full py-2.5 px-space-md font-label-lg text-label-lg flex items-center justify-center gap-2 mb-space-lg" type="button">
+<span class="material-symbols-outlined">add</span>
+<span>New request</span>
+</button>
+<!-- Primary Navigation -->
+<nav class="space-y-1 mb-space-xl">
+<a class="flex items-center gap-3 px-space-sm py-2 rounded-lg text-on-surface-variant font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined">edit_document</span>
+<span>New request</span>
+</a>
+<a class="flex items-center gap-3 px-space-sm py-2 rounded-lg text-on-surface-variant font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined">history</span>
+<span>History</span>
+</a>
+<a class="flex items-center gap-3 px-space-sm py-2 rounded-lg text-on-surface-variant font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined">radar</span>
+<span>Radar</span>
+</a>
+<a class="flex items-center gap-3 px-space-sm py-2 rounded-lg text-on-surface-variant font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+<!-- Recent List -->
+<div>
+<div class="px-space-sm mb-space-sm font-label-sm text-label-sm text-on-surface-variant">Recent</div>
+<div class="space-y-1">
+<div class="px-space-sm py-2.5 rounded-xl bg-surface-container-high border border-outline/15">
+<div class="font-label-lg text-label-lg text-on-surface">Bakery website</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant flex items-center gap-1.5 mt-0.5">
+<span class="w-1.5 h-1.5 rounded-full bg-primary-container inline-block"></span>
+<span>Waiting 2/9</span>
+</div>
+</div>
+<div class="px-space-sm py-2.5 rounded-xl text-on-surface-variant">
+<div class="font-label-lg text-label-lg">Studio rebrand</div>
+<div class="font-body-sm text-body-sm opacity-75 mt-0.5">Confirmed 8/9</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Bottom User Profile -->
+<div class="pt-space-md border-t border-outline/20 px-space-sm flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest border border-outline/20 flex items-center justify-center font-label-md text-label-md text-on-surface">
+          EV
+        </div>
+<div class="font-body-sm text-body-sm text-on-surface-variant truncate">
+          Elena Vance · Design Lead
+        </div>
+</div>
+</aside>
+<!-- Main Workspace Canvas -->
+<main class="flex-1 flex flex-col min-w-0">
+<!-- Request Header -->
+<header class="px-margin pt-space-lg pb-0 border-b border-outline/20 bg-surface/60">
+<div class="flex items-center justify-between mb-space-md">
+<div class="flex items-center gap-space-md">
+<h1 class="font-headline-md text-headline-md text-on-surface">Bakery website</h1>
+<span class="inline-flex items-center gap-1.5 px-space-sm py-space-xs rounded-full bg-surface-container-high border border-outline/20 font-label-md text-label-md text-on-surface-variant">
+<span class="material-symbols-outlined">schedule</span>
+<span>Ready 2/9</span>
+</span>
+</div>
+<button class="rounded-full bg-surface border border-outline/20 px-space-md py-2 font-label-lg text-label-lg text-on-surface inline-flex items-center gap-2" type="button">
+<span class="material-symbols-outlined">ios_share</span>
+<span>Export</span>
+</button>
+</div>
+<!-- Navigation Tabs -->
+<div class="flex items-center gap-space-lg">
+<a class="pb-3 font-label-lg text-label-lg text-on-surface-variant" href="#">Request</a>
+<a class="pb-3 font-label-lg text-label-lg text-on-surface-variant" href="#">Findings</a>
+<a class="pb-3 font-label-lg text-label-lg text-on-surface-variant" href="#">Questions</a>
+<a class="pb-3 font-label-lg text-label-lg text-primary-container border-b-2 border-primary-container" href="#">Brief</a>
+</div>
+</header>
+<!-- A4 Paper Document Pane -->
+<div class="flex-1 px-margin py-space-xl overflow-hidden flex justify-center">
+<article class="w-full max-w-[760px] bg-surface-container-low paper-grain rounded-[20px] border border-outline/20 p-space-xl relative">
+<!-- Dimmed DRAFT Stamp -->
+<div class="absolute top-12 right-12 border-2 border-outline/25 rounded-lg px-4 py-1.5 font-label-lg text-label-lg tracking-widest text-outline/40 rotate-[-6deg] select-none">
+            DRAFT
+          </div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mb-space-sm">Project brief</div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-space-lg">Bakery website</h2>
+<div class="space-y-space-lg border-t border-outline/20 pt-space-lg">
+<div>
+<h3 class="font-label-lg text-label-lg text-on-surface mb-space-xs">Deliverables</h3>
+<p class="font-body-lg text-body-lg text-on-surface-variant">
+                Modern website for our bakery, order cakes online, seasonal menu showcase, and local pickup scheduling.
+              </p>
+</div>
+<div class="bg-surface rounded-[14px] border border-outline/20 p-space-md">
+<p class="font-quote-client text-quote-client text-on-surface italic">
+                “We want customers to feel the warmth of our morning bake before they even step through the door, and order custom cakes without calling.”
+              </p>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-2">— Client intake note</div>
+</div>
+<div>
+<h3 class="font-label-lg text-label-lg text-on-surface mb-space-xs">Target timeline</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">
+                Initial concept review in two weeks; full launch ahead of the autumn pastry season.
+              </p>
+</div>
+</div>
+</article>
+</div>
+</main>
+</div>
+<!-- Soft Warm Backdrop Scrim -->
+<div class="fixed inset-0 bg-on-surface/25 backdrop-blur-[2px] z-40 flex items-center justify-center p-space-lg">
+<!-- Foreground Modal: 560px wide, 28px radius, frosted #FFF8F5 at 90% opacity, 24px backdrop blur, 1px light inner border, soft warm shadow -->
+<section aria-labelledby="export-modal-title" aria-modal="true" class="w-[560px] max-w-full rounded-[28px] bg-surface/90 backdrop-blur-[24px] border border-on-primary/70 modal-shadow p-space-xl text-on-surface relative" role="dialog">
+<!-- Modal Header -->
+<div class="flex items-center justify-between mb-space-lg">
+<h2 class="font-headline-md text-headline-md text-on-surface" id="export-modal-title">Export brief</h2>
+<button aria-label="Close modal" class="w-9 h-9 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container-high transition-colors" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Small Paper Preview Strip -->
+<div class="bg-surface-container-low paper-grain rounded-[14px] border border-outline/20 px-space-md py-3 mb-space-lg">
+<p class="font-body-sm text-body-sm text-on-surface-variant leading-relaxed">
+          Project brief: bakery website. Deliverables: modern website for our bakery, order cakes online.
+        </p>
+</div>
+<!-- Options List -->
+<div class="divide-y divide-outline/20">
+<!-- 1. Copy text -->
+<button class="w-full py-3.5 flex items-center justify-between text-left hover:bg-surface-container-low/60 px-2 -mx-2 rounded-lg transition-colors group" type="button">
+<span class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-on-surface">content_copy</span>
+<span class="font-body-md text-body-md text-on-surface font-medium">Copy text</span>
+</span>
+<span class="font-label-sm text-label-sm text-on-surface-variant opacity-0 group-hover:opacity-100 transition-opacity" data-copy-feedback="">Copy</span>
+</button>
+<!-- 2. Copy as Markdown -->
+<button class="w-full py-3.5 flex items-center justify-between text-left hover:bg-surface-container-low/60 px-2 -mx-2 rounded-lg transition-colors group" type="button">
+<span class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-on-surface">code</span>
+<span class="font-body-md text-body-md text-on-surface font-medium">Copy as Markdown</span>
+</span>
+</button>
+<!-- 3. Email-ready text -->
+<button class="w-full py-3.5 flex items-center justify-between text-left hover:bg-surface-container-low/60 px-2 -mx-2 rounded-lg transition-colors group" type="button">
+<span class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-on-surface">mail</span>
+<span class="font-body-md text-body-md text-on-surface font-medium">Email-ready text</span>
+</span>
+</button>
+<!-- 4. Print or save as PDF -->
+<button class="w-full py-3.5 flex items-center justify-between text-left hover:bg-surface-container-low/60 px-2 -mx-2 rounded-lg transition-colors group" type="button">
+<span class="flex items-center gap-3">
+<span class="material-symbols-outlined text-on-surface-variant group-hover:text-on-surface">print</span>
+<span class="font-body-md text-body-md text-on-surface font-medium">Print or save as PDF</span>
+</span>
+</button>
+<!-- 5. Create share link (expanded) -->
+<div class="pt-3.5 pb-1">
+<div class="flex items-center justify-between mb-space-md">
+<span class="flex items-center gap-3">
+<span class="material-symbols-outlined text-primary-container">link</span>
+<span class="font-body-md text-body-md text-on-surface font-medium">Create share link</span>
+</span>
+</div>
+<!-- Nested Expanded Share Section -->
+<div class="pl-8 space-y-space-md">
+<!-- Warning Note -->
+<div class="rounded-[14px] px-space-md py-3 flex items-start gap-2.5" style="background-color: #F7E8C4; color: #6B4E1B;">
+<span class="material-symbols-outlined shrink-0 mt-0.5" style="color: #6B4E1B;">warning</span>
+<p class="font-body-sm text-body-sm leading-snug">
+                Anyone with this link can read the brief. It includes the client's details.
+              </p>
+</div>
+<!-- Checkbox + Create link button -->
+<div class="flex items-center justify-between gap-space-md">
+<label class="inline-flex items-center gap-2.5 cursor-pointer select-none">
+<input checked="" class="w-4 h-4 rounded border-outline/40 text-primary-container focus:ring-primary-container focus:ring-offset-0" id="understand-checkbox" type="checkbox"/>
+<span class="font-body-sm text-body-sm text-on-surface">I understand</span>
+</label>
+<button class="bg-primary-container text-on-primary rounded-full px-space-lg py-2 font-label-lg text-label-lg hover:opacity-95 transition-opacity" id="create-link-btn" type="button">
+                Create link
+              </button>
+</div>
+<!-- Read-only Link Field -->
+<div class="bg-surface-container-low rounded-[14px] border border-outline/20 p-1.5 pl-3.5 flex items-center justify-between gap-2">
+<input aria-label="Shareable brief link" class="bg-transparent border-0 p-0 text-on-surface font-body-sm text-body-sm w-full focus:ring-0 truncate" readonly="" type="text" value="https://briefready.app/b/bakery-2849"/>
+<div class="flex items-center gap-1.5 shrink-0">
+<button class="rounded-full bg-surface border border-outline/20 px-3 py-1.5 font-label-md text-label-md text-on-surface hover:bg-surface-container-high transition-colors" id="copy-link-btn" type="button">
+                  Copy link
+                </button>
+<button class="rounded-full bg-surface border border-outline/20 px-3 py-1.5 font-label-md text-label-md text-on-surface hover:bg-surface-container-high transition-colors" type="button">
+                  Open
+                </button>
+</div>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+<script>
+    const copyLinkBtn = document.getElementById('copy-link-btn');
+    if (copyLinkBtn) {
+      copyLinkBtn.addEventListener('click', () => {
+        const original = copyLinkBtn.textContent;
+        copyLinkBtn.textContent = 'Copied';
+        setTimeout(() => {
+          copyLinkBtn.textContent = original;
+        }, 1500);
+      });
+    }
+  </script>
+</body></html>

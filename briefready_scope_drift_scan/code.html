@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BriefReady — Scope drift scan</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,400;6..96,500;6..96,600&amp;family=Gelasio:ital,wght@0,400;0,500;1,400&amp;family=Raleway:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-container-high": "#f1e6de",
+            "on-secondary-container": "#795e56",
+            "on-primary": "#ffffff",
+            "on-tertiary-container": "#98baff",
+            "inverse-primary": "#ffb59f",
+            "secondary-container": "#ffdbd0",
+            "on-error": "#ffffff",
+            "surface": "#fff8f4",
+            "tertiary-fixed": "#d7e2ff",
+            "on-tertiary": "#ffffff",
+            "surface-container": "#f7ece4",
+            "inverse-on-surface": "#faefe7",
+            "surface-container-lowest": "#ffffff",
+            "tertiary-container": "#004898",
+            "background": "#fff8f4",
+            "on-primary-fixed": "#3a0a00",
+            "on-background": "#201b16",
+            "error": "#ba1a1a",
+            "primary-fixed-dim": "#ffb59f",
+            "outline-variant": "#dec0b8",
+            "outline": "#8b716a",
+            "tertiary-fixed-dim": "#acc7ff",
+            "on-tertiary-fixed-variant": "#004491",
+            "on-surface-variant": "#57423c",
+            "tertiary": "#00326d",
+            "secondary-fixed-dim": "#e1bfb5",
+            "primary": "#641800",
+            "on-primary-container": "#ffa286",
+            "on-tertiary-fixed": "#001a40",
+            "on-primary-fixed-variant": "#832604",
+            "surface-container-highest": "#ebe1d9",
+            "surface-dim": "#e3d8d0",
+            "on-surface": "#201b16",
+            "secondary-fixed": "#ffdbd0",
+            "on-error-container": "#93000a",
+            "primary-container": "#882907",
+            "error-container": "#ffdad6",
+            "secondary": "#735850",
+            "on-secondary-fixed": "#2a1711",
+            "on-secondary": "#ffffff",
+            "surface-container-low": "#fdf2ea",
+            "surface-variant": "#ebe1d9",
+            "primary-fixed": "#ffdbd0",
+            "inverse-surface": "#352f2a",
+            "on-secondary-fixed-variant": "#594139",
+            "surface-bright": "#fff8f4",
+            "surface-tint": "#a43d1b"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "gutter": "1.5rem",
+            "margin": "3rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2.5rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Bodoni Moda"],
+            "body-md": ["Raleway"],
+            "label-md": ["Raleway"],
+            "body-sm": ["Raleway"],
+            "quote-editorial": ["Gelasio"],
+            "headline-sm": ["Bodoni Moda"],
+            "display-xl": ["Bodoni Moda"],
+            "headline-lg": ["Bodoni Moda"],
+            "body-lg": ["Raleway"],
+            "label-lg": ["Raleway"],
+            "quote-client": ["Gelasio"],
+            "label-sm": ["Raleway"]
+          },
+          "fontSize": {
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "quote-editorial": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "headline-sm": ["22px", { "lineHeight": "30px", "fontWeight": "500" }],
+            "display-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "500" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "quote-client": ["15px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+      vertical-align: middle;
+    }
+
+    .terracotta-summary-card {
+      background: linear-gradient(135deg, #A63A12 0%, #882907 52%, #5E1700 100%);
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 12px 30px -12px rgba(215, 195, 181, 0.65);
+    }
+
+    .stationery-card {
+      border-radius: 20px;
+      box-shadow: 0 6px 20px -10px rgba(215, 195, 181, 0.45);
+    }
+
+    .status-confirmed {
+      background-color: #D6EFE0;
+      color: #1B5E3F;
+    }
+
+    .status-changed {
+      background-color: #F7E8C4;
+      color: #6B4E1B;
+    }
+
+    .status-conflicting {
+      background-color: #F6DFDC;
+      color: #8F3A36;
+    }
+
+    .border-accent-amber {
+      border-left: 4px solid #A63A12;
+    }
+
+    .border-accent-rose {
+      border-left: 4px solid #8F3A36;
+    }
+
+    .border-accent-sage {
+      border-left: 4px solid #1B5E3F;
+    }
+  </style>
+</head>
+<body class="bg-surface-container text-on-surface font-body-md antialiased min-h-screen flex">
+<!-- Left Sidebar (248px) -->
+<aside class="w-[248px] shrink-0 bg-surface border-r border-outline/20 flex flex-col justify-between min-h-screen px-space-lg py-space-lg">
+<div>
+<!-- Brand Wordmark -->
+<div class="mb-space-lg">
+<a class="font-headline-sm text-headline-sm text-on-surface tracking-tight" href="#">BriefReady</a>
+</div>
+<!-- Primary CTA -->
+<button class="w-full bg-primary-container text-on-primary font-label-lg text-label-lg py-2.5 px-4 rounded-full flex items-center justify-center gap-2 hover:bg-primary transition-colors duration-150 mb-space-lg" type="button">
+<span class="material-symbols-outlined">add</span>
+<span>New request</span>
+</button>
+<!-- Navigation -->
+<nav aria-label="Primary navigation" class="space-y-1 mb-space-xl">
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-full font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined">edit_note</span>
+<span>New request</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-full font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined">history</span>
+<span>History</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-full font-label-lg text-label-lg bg-secondary-container/40 text-primary transition-colors" href="#">
+<span class="material-symbols-outlined">radar</span>
+<span>Radar</span>
+</a>
+<a class="flex items-center gap-3 px-3.5 py-2.5 rounded-full font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-low transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+<!-- Recent List -->
+<div class="pt-space-md border-t border-outline/20">
+<p class="font-label-sm text-label-sm text-on-surface-variant px-2 mb-3">Recent</p>
+<ul class="space-y-1">
+<li>
+<a class="block px-2.5 py-2 rounded-xl hover:bg-surface-container-low transition-colors" href="#">
+<p class="font-label-lg text-label-lg text-on-surface truncate">Bakery website</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Waiting 2/9</p>
+</a>
+</li>
+<li>
+<a class="block px-2.5 py-2 rounded-xl hover:bg-surface-container-low transition-colors" href="#">
+<p class="font-label-lg text-label-lg text-on-surface truncate">Logo refresh</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Brief ready 8/9</p>
+</a>
+</li>
+<li>
+<a class="block px-2.5 py-2 rounded-xl hover:bg-surface-container-low transition-colors" href="#">
+<p class="font-label-lg text-label-lg text-on-surface truncate">Saturday market poster</p>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Agreed 9/9</p>
+</a>
+</li>
+</ul>
+</div>
+</div>
+<!-- Bottom User Row -->
+<div class="pt-space-md border-t border-outline/20 flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-secondary-container text-on-secondary-fixed font-label-md text-label-md flex items-center justify-center shrink-0">
+        EV
+      </div>
+<div class="min-w-0">
+<p class="font-label-lg text-label-lg text-on-surface truncate">Elena Vance · Design Lead</p>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 min-w-0 px-margin py-space-xl">
+<div class="max-w-[1120px] mx-auto">
+<!-- 1. Header -->
+<header class="flex items-center gap-4 mb-space-lg">
+<button aria-label="Go back" class="w-10 h-10 rounded-full bg-surface border border-outline/20 flex items-center justify-center text-on-surface hover:bg-surface-container-low transition-colors" type="button">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Scope drift scan</h1>
+</header>
+<!-- 2. Top Summary Card -->
+<section class="terracotta-summary-card rounded-[20px] px-space-xl py-space-lg mb-space-lg flex items-center justify-between text-on-primary">
+<div class="space-y-2">
+<p class="font-headline-md text-headline-md text-on-primary">Drift: 4 changes</p>
+<p class="font-headline-sm text-headline-sm text-on-primary/90">Agreed: 3 items</p>
+</div>
+<!-- Fine-line SVG Radar Illustration -->
+<div aria-hidden="true" class="shrink-0">
+<svg fill="none" height="132" viewbox="0 0 132 132" width="132" xmlns="http://www.w3.org/2000/svg">
+<circle cx="66" cy="66" r="60" stroke="#FFF8F4" stroke-opacity="0.22" stroke-width="1"></circle>
+<circle cx="66" cy="66" r="44" stroke="#FFF8F4" stroke-opacity="0.28" stroke-width="1"></circle>
+<circle cx="66" cy="66" r="28" stroke="#FFF8F4" stroke-opacity="0.35" stroke-width="1"></circle>
+<circle cx="66" cy="66" r="12" stroke="#FFF8F4" stroke-opacity="0.45" stroke-width="1"></circle>
+<line stroke="#FFF8F4" stroke-opacity="0.18" stroke-width="1" x1="66" x2="66" y1="6" y2="126"></line>
+<line stroke="#FFF8F4" stroke-opacity="0.18" stroke-width="1" x1="6" x2="126" y1="66" y2="66"></line>
+<circle cx="96" cy="40" fill="#FFF8F4" fill-opacity="0.9" r="3.5"></circle>
+<circle cx="42" cy="48" fill="#FFF8F4" fill-opacity="0.85" r="3"></circle>
+<circle cx="88" cy="86" fill="#FFF8F4" fill-opacity="0.85" r="3"></circle>
+<circle cx="54" cy="96" fill="#FFF8F4" fill-opacity="0.75" r="2.5"></circle>
+</svg>
+</div>
+</section>
+<!-- 3. Filter Chips Row -->
+<div aria-label="Filter scope changes" class="flex flex-wrap items-center gap-2.5 mb-space-lg" role="tablist">
+<button class="filter-chip rounded-full px-4 py-1.5 font-label-lg text-label-lg bg-primary-container text-on-primary transition-colors" data-filter="all" type="button">
+          All 7
+        </button>
+<button class="filter-chip rounded-full px-4 py-1.5 font-label-lg text-label-lg bg-surface border border-outline/20 text-on-surface hover:bg-surface-container-low transition-colors" data-filter="added" type="button">
+          Added 2
+        </button>
+<button class="filter-chip rounded-full px-4 py-1.5 font-label-lg text-label-lg bg-surface border border-outline/20 text-on-surface hover:bg-surface-container-low transition-colors" data-filter="changed" type="button">
+          Changed 1
+        </button>
+<button class="filter-chip rounded-full px-4 py-1.5 font-label-lg text-label-lg bg-surface border border-outline/20 text-on-surface hover:bg-surface-container-low transition-colors" data-filter="conflicting" type="button">
+          Conflicting 1
+        </button>
+<button class="filter-chip rounded-full px-4 py-1.5 font-label-lg text-label-lg bg-surface border border-outline/20 text-on-surface hover:bg-surface-container-low transition-colors" data-filter="agreed" type="button">
+          Already agreed 3
+        </button>
+</div>
+<!-- 4. Change Cards Stack -->
+<section class="space-y-space-md mb-space-xl" id="cards-stack">
+<!-- Card 1: Features · Added -->
+<article class="change-card stationery-card bg-surface border border-outline/20 border-accent-amber p-space-lg" data-status="added">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<div class="space-y-3">
+<div class="flex items-center gap-3">
+<span class="font-label-lg text-label-lg text-on-surface">Features</span>
+<span class="status-changed inline-flex items-center gap-1.5 px-space-sm py-space-xs rounded-full font-label-md text-label-md">
+<span class="material-symbols-outlined">warning</span>
+<span>Added</span>
+</span>
+</div>
+<div class="flex flex-wrap items-baseline gap-2 font-body-lg text-body-lg text-on-surface">
+<span class="text-on-surface-variant">Agreed:</span>
+<span>5 pages</span>
+<span class="text-on-surface-variant mx-1">→</span>
+<span class="text-on-surface-variant">New:</span>
+<span class="font-quote-client text-quote-client italic text-on-surface">“add a blog and online payments”</span>
+</div>
+</div>
+<div class="flex items-center gap-2.5 shrink-0">
+<button class="action-btn rounded-full px-4 py-2 font-label-lg text-label-lg bg-primary-container text-on-primary hover:bg-primary transition-colors" type="button">
+                Approve
+              </button>
+<button class="action-btn rounded-full px-4 py-2 font-label-lg text-label-lg bg-surface border border-outline/20 text-on-surface hover:bg-surface-container-low transition-colors" type="button">
+                Decline
+              </button>
+<button class="action-btn rounded-full px-4 py-2 font-label-lg text-label-lg bg-surface border border-outline/20 text-on-surface hover:bg-surface-container-low transition-colors" type="button">
+                Discuss
+              </button>
+</div>
+</div>
+</article>
+<!-- Card 2: Timeline · Conflicting -->
+<article class="change-card stationery-card bg-surface border border-outline/20 border-accent-rose p-space-lg" data-status="conflicting">
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-space-md">
+<div class="space-y-3">
+<div class="flex items-center gap-3">
+<span class="font-label-lg text-label-lg text-on-surface">Timeline</span>
+<span class="status-conflicting inline-flex items-center gap-1.5 px-space-sm py-space-xs rounded-full font-label-md text-label-md">
+<span class="material-symbols-outlined">cancel</span>
+<span>Conflicting</span>
+</span>
+</div>
+<div class="flex flex-wrap items-baseline gap-2 font-body-lg text-body-lg text-on-surface">
+<span class="text-on-surface-variant">Agreed:</span>
+<span>20 Dec</span>
+<span class="text-on-surface-variant mx-1">→</span>
+<span class="text-on-surface-variant">New:</span>
+<span class="font-quote-client text-quote-client italic text-on-surface">“launch 10 December now”</span>
+</div>
+</div>
+<div class="flex items-center gap-2.5 shrink-0">
+<button class="action-btn rounded-full px-4 py-2 font-label-lg text-label-lg bg-primary-container text-on-primary hover:bg-primary transition-colors" type="button">
+                Approve
+              </button>
+<button class="action-btn rounded-full px-4 py-2 font-label-lg text-label-lg bg-surface border border-outline/20 text-on-surface hover:bg-surface-container-low transition-colors" type="button">
+                Decline
+              </button>
+<button class="action-btn rounded-full px-4 py-2 font-label-lg text-label-lg bg-surface border border-outline/20 text-on-surface hover:bg-surface-container-low transition-colors" type="button">
+                Discuss
+              </button>
+</div>
+</div>
+</article>
+<!-- Card 3: Pages · Already agreed -->
+<article class="change-card stationery-card bg-surface/75 border border-outline/20 border-accent-sage p-space-lg" data-status="agreed">
+<div class="space-y-3">
+<div class="flex items-center gap-3">
+<span class="font-label-lg text-label-lg text-on-surface">Pages</span>
+<span class="status-confirmed inline-flex items-center gap-1.5 px-space-sm py-space-xs rounded-full font-label-md text-label-md">
+<span class="material-symbols-outlined">check_circle</span>
+<span>Already agreed</span>
+</span>
+</div>
+<p class="font-quote-client text-quote-client italic text-on-surface-variant">
+              “Same 5 pages as before”
+            </p>
+</div>
+</article>
+</section>
+<!-- 5. Footer Note -->
+<footer class="flex items-center gap-2 text-on-surface-variant font-body-sm text-body-sm">
+<span class="material-symbols-outlined">info</span>
+<p>You decide. BriefReady never approves changes.</p>
+</footer>
+</div>
+</main>
+<script>
+    const filterChips = document.querySelectorAll('.filter-chip');
+    const cards = document.querySelectorAll('.change-card');
+
+    filterChips.forEach((chip) => {
+      chip.addEventListener('click', () => {
+        const filter = chip.getAttribute('data-filter');
+
+        filterChips.forEach((c) => {
+          c.classList.remove('bg-primary-container', 'text-on-primary');
+          c.classList.add('bg-surface', 'border', 'border-outline/20', 'text-on-surface');
+        });
+
+        chip.classList.remove('bg-surface', 'border', 'border-outline/20', 'text-on-surface');
+        chip.classList.add('bg-primary-container', 'text-on-primary');
+
+        cards.forEach((card) => {
+          const status = card.getAttribute('data-status');
+          if (filter === 'all' || status === filter) {
+            card.style.display = 'block';
+          } else {
+            card.style.display = 'none';
+          }
+        });
+      });
+    });
+  </script>
+</body></html>

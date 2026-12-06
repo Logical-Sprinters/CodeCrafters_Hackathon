@@ -1,0 +1,453 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BriefReady — Bakery website · Brief readiness</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&amp;family=Gelasio:ital,wght@0,400..600;1,400..500&amp;family=Raleway:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "tertiary-container": "#004898",
+            "on-primary-container": "#ffa286",
+            "outline-variant": "#dec0b8",
+            "inverse-surface": "#352f2a",
+            "on-secondary-container": "#795e56",
+            "surface": "#fff8f4",
+            "surface-dim": "#e3d8d0",
+            "surface-container-high": "#f1e6de",
+            "surface-container": "#f7ece4",
+            "on-tertiary-fixed-variant": "#004491",
+            "inverse-on-surface": "#faefe7",
+            "primary-container": "#882907",
+            "surface-variant": "#ebe1d9",
+            "on-primary": "#ffffff",
+            "on-tertiary-container": "#98baff",
+            "secondary": "#735850",
+            "on-error": "#ffffff",
+            "primary": "#641800",
+            "tertiary-fixed": "#d7e2ff",
+            "inverse-primary": "#ffb59f",
+            "surface-tint": "#a43d1b",
+            "background": "#fff8f4",
+            "surface-container-highest": "#ebe1d9",
+            "surface-container-lowest": "#ffffff",
+            "surface-container-low": "#fdf2ea",
+            "tertiary-fixed-dim": "#acc7ff",
+            "on-secondary-fixed-variant": "#594139",
+            "error": "#ba1a1a",
+            "primary-fixed": "#ffdbd0",
+            "on-primary-fixed-variant": "#832604",
+            "on-secondary": "#ffffff",
+            "on-surface": "#201b16",
+            "on-surface-variant": "#57423c",
+            "secondary-fixed-dim": "#e1bfb5",
+            "error-container": "#ffdad6",
+            "on-secondary-fixed": "#2a1711",
+            "on-tertiary": "#ffffff",
+            "secondary-container": "#ffdbd0",
+            "on-error-container": "#93000a",
+            "secondary-fixed": "#ffdbd0",
+            "tertiary": "#00326d",
+            "surface-bright": "#fff8f4",
+            "on-primary-fixed": "#3a0a00",
+            "primary-fixed-dim": "#ffb59f",
+            "outline": "#8b716a",
+            "on-tertiary-fixed": "#001a40",
+            "on-background": "#201b16"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1.5rem",
+            "margin": "3rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2.5rem",
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "space-sm": "0.5rem"
+          },
+          "fontFamily": {
+            "headline-sm": ["Bodoni Moda"],
+            "display-xl": ["Bodoni Moda"],
+            "headline-lg": ["Bodoni Moda"],
+            "headline-md": ["Bodoni Moda"],
+            "body-sm": ["Raleway"],
+            "quote-client": ["Gelasio"],
+            "quote-editorial": ["Gelasio"],
+            "body-md": ["Raleway"],
+            "body-lg": ["Raleway"],
+            "label-md": ["Raleway"],
+            "label-sm": ["Raleway"],
+            "label-lg": ["Raleway"]
+          },
+          "fontSize": {
+            "headline-sm": ["22px", { "lineHeight": "30px", "fontWeight": "500" }],
+            "display-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "500" }],
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "quote-client": ["15px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "quote-editorial": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+      vertical-align: middle;
+    }
+    .paper-surface {
+      background-color: #FDF7F2;
+    }
+    .panel-shadow {
+      box-shadow: -16px 0 40px -8px rgba(215, 195, 181, 0.55);
+    }
+    .neumorphic-dial {
+      background: #FFF8F5;
+      box-shadow:
+        -10px -10px 22px #FFFFFF,
+        10px 10px 24px #D7C3B5,
+        inset 0 0 0 1px rgba(139, 113, 106, 0.14);
+    }
+    .dial-number {
+      font-family: 'Bodoni Moda', serif;
+      font-size: 64px;
+      line-height: 1;
+      font-weight: 500;
+      letter-spacing: -0.02em;
+    }
+    .status-confirmed {
+      color: #1B5E3F;
+    }
+    .status-unclear {
+      color: #6B4E1B;
+    }
+    .status-missing {
+      color: #8F3A36;
+    }
+    .bg-status-confirmed {
+      background-color: rgba(27, 94, 63, 0.08);
+    }
+    .bg-status-unclear {
+      background-color: rgba(107, 78, 27, 0.08);
+    }
+    .bg-status-missing {
+      background-color: rgba(143, 58, 54, 0.08);
+    }
+  </style>
+</head>
+<body class="bg-surface-container text-on-surface antialiased overflow-x-hidden">
+<div class="relative min-h-screen w-full max-w-[1440px] mx-auto flex bg-surface-container">
+<!-- Background App Shell: 248px Left Sidebar -->
+<aside class="w-[248px] shrink-0 bg-surface border-r border-outline/20 flex flex-col justify-between py-space-lg px-space-md select-none">
+<div>
+<!-- Brand Wordmark -->
+<div class="px-space-sm mb-space-lg flex items-center justify-between">
+<span class="font-headline-sm text-headline-sm text-on-surface tracking-tight">BriefReady</span>
+</div>
+<!-- Primary CTA -->
+<div class="mb-space-lg">
+<button class="w-full bg-primary-container text-on-primary rounded-full py-2.5 px-4 font-label-lg text-label-lg flex items-center justify-center gap-2" type="button">
+<span class="material-symbols-outlined">add</span>
+<span>New request</span>
+</button>
+</div>
+<!-- Navigation Items -->
+<nav aria-label="Sidebar navigation" class="space-y-1 mb-space-xl">
+<a class="flex items-center gap-3 px-space-sm py-2 rounded-lg text-on-surface-variant font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">edit_document</span>
+<span>New request</span>
+</a>
+<a class="flex items-center gap-3 px-space-sm py-2 rounded-lg text-on-surface-variant font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">history</span>
+<span>History</span>
+</a>
+<a class="flex items-center gap-3 px-space-sm py-2 rounded-lg text-on-surface-variant font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">radar</span>
+<span>Radar</span>
+</a>
+<a class="flex items-center gap-3 px-space-sm py-2 rounded-lg text-on-surface-variant font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+<!-- Recent List -->
+<div>
+<div class="px-space-sm mb-space-sm font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Recent</div>
+<ul class="space-y-1">
+<li>
+<a class="block px-space-sm py-2.5 rounded-lg bg-surface-container border border-outline/20" href="#">
+<div class="font-label-lg text-label-lg text-on-surface truncate">Bakery website</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Waiting · 2/9</div>
+</a>
+</li>
+<li>
+<a class="block px-space-sm py-2.5 rounded-lg text-on-surface-variant" href="#">
+<div class="font-body-md text-body-md text-on-surface truncate">Logo refresh</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Brief ready · 8/9</div>
+</a>
+</li>
+<li>
+<a class="block px-space-sm py-2.5 rounded-lg text-on-surface-variant" href="#">
+<div class="font-body-md text-body-md text-on-surface truncate">Saturday market poster</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Agreed · 9/9</div>
+</a>
+</li>
+</ul>
+</div>
+</div>
+<!-- User Profile Footer -->
+<div class="pt-space-md border-t border-outline/20 px-space-sm flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline/20 flex items-center justify-center font-label-md text-label-md text-on-surface">
+          EV
+        </div>
+<div class="min-w-0">
+<div class="font-label-md text-label-md text-on-surface truncate">Elena Vance</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant truncate">Design Lead</div>
+</div>
+</div>
+</aside>
+<!-- Background Main Content: "Bakery website" Request Tab -->
+<main class="flex-1 min-w-0 px-margin py-space-xl">
+<!-- Page Header -->
+<header class="flex items-center justify-between mb-space-lg">
+<div class="flex items-center gap-space-md">
+<button aria-label="Back" class="w-9 h-9 rounded-full border border-outline/20 bg-surface flex items-center justify-center text-on-surface-variant" type="button">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Bakery website</h1>
+<span class="inline-flex items-center px-3 py-1 rounded-full bg-surface border border-outline/20 font-label-md text-label-md text-on-surface-variant">
+            Ready 2/9
+          </span>
+</div>
+<button class="inline-flex items-center gap-2 px-4 py-2 rounded-full border border-outline/20 bg-surface font-label-lg text-label-lg text-on-surface" type="button">
+<span class="material-symbols-outlined">ios_share</span>
+<span>Export</span>
+</button>
+</header>
+<!-- Tabs -->
+<div class="border-b border-outline/20 mb-space-lg flex items-center gap-space-xl">
+<button class="pb-3 border-b-2 border-primary-container font-label-lg text-label-lg text-primary-container" type="button">
+          Request
+        </button>
+<button class="pb-3 font-label-lg text-label-lg text-on-surface-variant" type="button">
+          Findings
+        </button>
+<button class="pb-3 font-label-lg text-label-lg text-on-surface-variant" type="button">
+          Questions
+        </button>
+<button class="pb-3 font-label-lg text-label-lg text-on-surface-variant" type="button">
+          Brief
+        </button>
+</div>
+<!-- Summary Chips -->
+<div class="flex items-center gap-space-sm mb-space-lg">
+<span class="inline-flex items-center gap-1.5 px-space-sm py-space-xs rounded-full bg-status-confirmed status-confirmed font-label-md text-label-md">
+<span class="material-symbols-outlined">check_circle</span>
+<span>Confirmed 2</span>
+</span>
+<span class="inline-flex items-center gap-1.5 px-space-sm py-space-xs rounded-full bg-status-unclear status-unclear font-label-md text-label-md">
+<span class="material-symbols-outlined">warning</span>
+<span>Unclear 6</span>
+</span>
+<span class="inline-flex items-center gap-1.5 px-space-sm py-space-xs rounded-full bg-status-missing status-missing font-label-md text-label-md">
+<span class="material-symbols-outlined">cancel</span>
+<span>Missing 9</span>
+</span>
+</div>
+<!-- Paper Document Card -->
+<section class="paper-surface border border-outline/20 rounded-[20px] p-space-xl max-w-3xl">
+<div class="flex items-center justify-between mb-space-md pb-space-md border-b border-outline/20">
+<span class="font-label-md text-label-md text-on-surface-variant">Client inquiry · Email thread</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Received Oct 14</span>
+</div>
+<blockquote class="font-quote-client text-quote-client text-on-surface space-y-4 leading-relaxed">
+<p>
+            “Hi Elena, we’re opening our second sourdough and pastry shop next month and need a new website. We want a 5-page marketing site with an online pre-order form for weekend loaves, plus our daily menu and location hours.”
+          </p>
+<p>
+            “We’d love something that feels modern and premium, like an editorial food magazine. We’ll send over photos and copy later once the oven installation wraps up. Timeline is ASAP since we’re hoping to launch before the holiday rush, and budget is flexible for the right fit.”
+          </p>
+</blockquote>
+</section>
+</main>
+<!-- Soft Warm Scrim -->
+<div class="fixed inset-0 bg-surface-container/60 backdrop-blur-[1px] z-20 pointer-events-none"></div>
+<!-- Foreground: 480px Right-Side Drawer / Panel -->
+<aside class="fixed top-0 right-0 bottom-0 w-[480px] bg-surface rounded-l-[28px] panel-shadow z-30 flex flex-col justify-between border-l border-outline/20">
+<!-- Panel Header -->
+<div class="px-space-xl pt-space-lg pb-space-md border-b border-outline/20 flex items-center justify-between">
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Brief readiness</h2>
+<button aria-label="Close panel" class="w-9 h-9 rounded-full flex items-center justify-center text-on-surface-variant hover:bg-surface-container transition-colors" type="button">
+<span class="material-symbols-outlined">close</span>
+</button>
+</div>
+<!-- Scrollable Body -->
+<div class="flex-1 overflow-y-auto px-space-xl py-space-lg">
+<!-- Centerpiece: Neumorphic Circular Dial -->
+<div class="flex flex-col items-center text-center mb-space-lg">
+<div class="neumorphic-dial w-44 h-44 rounded-full flex flex-col items-center justify-center mb-space-md">
+<span class="dial-number text-on-surface">22%</span>
+<span class="font-label-lg text-label-lg text-on-surface-variant mt-1">Ready</span>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-space-md">2/9 essentials confirmed</p>
+<!-- 3-Part Legend -->
+<div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-surface-container border border-outline/20 font-label-md text-label-md text-on-surface-variant">
+<span class="inline-flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-[#1B5E3F]"></span>
+<span>2 Confirmed</span>
+</span>
+<span class="text-outline/40">·</span>
+<span class="inline-flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-[#6B4E1B]"></span>
+<span>4 Unclear</span>
+</span>
+<span class="text-outline/40">·</span>
+<span class="inline-flex items-center gap-1.5">
+<span class="w-2 h-2 rounded-full bg-[#8F3A36]"></span>
+<span>3 Missing</span>
+</span>
+</div>
+</div>
+<!-- 9 Essentials List -->
+<ul class="divide-y divide-outline/20 border-t border-b border-outline/20">
+<!-- 1 -->
+<li class="py-space-md flex items-center justify-between gap-3">
+<div class="flex items-start gap-3 min-w-0">
+<span class="material-symbols-outlined status-confirmed mt-0.5 shrink-0">check_circle</span>
+<div class="min-w-0">
+<div class="font-label-lg text-label-lg text-on-surface">Deliverables</div>
+<div class="font-body-sm text-body-sm status-confirmed">Confirmed</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant shrink-0">chevron_right</span>
+</li>
+<!-- 2 -->
+<li class="py-space-md flex items-center justify-between gap-3">
+<div class="flex items-start gap-3 min-w-0">
+<span class="material-symbols-outlined status-confirmed mt-0.5 shrink-0">check_circle</span>
+<div class="min-w-0">
+<div class="font-label-lg text-label-lg text-on-surface">Features</div>
+<div class="font-body-sm text-body-sm status-confirmed">Confirmed</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant shrink-0">chevron_right</span>
+</li>
+<!-- 3 -->
+<li class="py-space-md flex items-center justify-between gap-3">
+<div class="flex items-start gap-3 min-w-0">
+<span class="material-symbols-outlined status-missing mt-0.5 shrink-0">cancel</span>
+<div class="min-w-0">
+<div class="font-label-lg text-label-lg text-on-surface">Audience and goal</div>
+<div class="font-body-sm text-body-sm status-missing">Missing</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant shrink-0">chevron_right</span>
+</li>
+<!-- 4 -->
+<li class="py-space-md flex items-center justify-between gap-3">
+<div class="flex items-start gap-3 min-w-0">
+<span class="material-symbols-outlined status-unclear mt-0.5 shrink-0">warning</span>
+<div class="min-w-0">
+<div class="font-label-lg text-label-lg text-on-surface">Look and feel</div>
+<div class="font-body-sm text-body-sm status-unclear">
+                  Unclear: <span class="font-quote-client italic text-on-surface">“modern”</span>, <span class="font-quote-client italic text-on-surface">“premium”</span>
+</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant shrink-0">chevron_right</span>
+</li>
+<!-- 5 -->
+<li class="py-space-md flex items-center justify-between gap-3">
+<div class="flex items-start gap-3 min-w-0">
+<span class="material-symbols-outlined status-unclear mt-0.5 shrink-0">warning</span>
+<div class="min-w-0">
+<div class="font-label-lg text-label-lg text-on-surface">Content and assets</div>
+<div class="font-body-sm text-body-sm status-unclear">
+                  Unclear: <span class="font-quote-client italic text-on-surface">“later”</span>
+</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant shrink-0">chevron_right</span>
+</li>
+<!-- 6 -->
+<li class="py-space-md flex items-center justify-between gap-3">
+<div class="flex items-start gap-3 min-w-0">
+<span class="material-symbols-outlined status-unclear mt-0.5 shrink-0">warning</span>
+<div class="min-w-0">
+<div class="font-label-lg text-label-lg text-on-surface">Timeline</div>
+<div class="font-body-sm text-body-sm status-unclear">
+                  Unclear: <span class="font-quote-client italic text-on-surface">“ASAP”</span>
+</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant shrink-0">chevron_right</span>
+</li>
+<!-- 7 -->
+<li class="py-space-md flex items-center justify-between gap-3">
+<div class="flex items-start gap-3 min-w-0">
+<span class="material-symbols-outlined status-unclear mt-0.5 shrink-0">warning</span>
+<div class="min-w-0">
+<div class="font-label-lg text-label-lg text-on-surface">Budget</div>
+<div class="font-body-sm text-body-sm status-unclear">
+                  Unclear: <span class="font-quote-client italic text-on-surface">“flexible”</span>
+</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant shrink-0">chevron_right</span>
+</li>
+<!-- 8 -->
+<li class="py-space-md flex items-center justify-between gap-3">
+<div class="flex items-start gap-3 min-w-0">
+<span class="material-symbols-outlined status-missing mt-0.5 shrink-0">cancel</span>
+<div class="min-w-0">
+<div class="font-label-lg text-label-lg text-on-surface">Hosting and platform</div>
+<div class="font-body-sm text-body-sm status-missing">Missing</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant shrink-0">chevron_right</span>
+</li>
+<!-- 9 -->
+<li class="py-space-md flex items-center justify-between gap-3">
+<div class="flex items-start gap-3 min-w-0">
+<span class="material-symbols-outlined status-missing mt-0.5 shrink-0">cancel</span>
+<div class="min-w-0">
+<div class="font-label-lg text-label-lg text-on-surface">Approval and “done”</div>
+<div class="font-body-sm text-body-sm status-missing">Missing</div>
+</div>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant shrink-0">chevron_right</span>
+</li>
+</ul>
+</div>
+<!-- Bottom Action -->
+<div class="px-space-xl py-space-lg border-t border-outline/20 bg-surface rounded-bl-[28px]">
+<button class="w-full bg-primary-container text-on-primary rounded-full py-3.5 px-6 font-label-lg text-label-lg hover:bg-primary transition-colors" type="button">
+          Turn gaps into questions
+        </button>
+</div>
+</aside>
+</div>
+</body></html>

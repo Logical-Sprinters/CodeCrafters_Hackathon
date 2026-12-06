@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BriefReady — Paste the client's reply</title>
+<!-- Google Fonts: Bodoni Moda, Raleway, Gelasio -->
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&amp;family=Gelasio:ital,wght@0,400..600;1,400..500&amp;family=Raleway:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<!-- Material Symbols Outlined -->
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<!-- Tailwind CSS v3 -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<!-- Theme Configuration -->
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "secondary-fixed-dim": "#e1bfb5",
+            "on-secondary-container": "#795e56",
+            "inverse-on-surface": "#faefe7",
+            "surface-container-highest": "#ebe1d9",
+            "primary": "#641800",
+            "on-surface": "#201b16",
+            "on-primary-fixed": "#3a0a00",
+            "surface": "#fff8f4",
+            "tertiary-fixed-dim": "#acc7ff",
+            "tertiary": "#00326d",
+            "primary-fixed": "#ffdbd0",
+            "secondary": "#735850",
+            "surface-container-high": "#f1e6de",
+            "on-secondary-fixed-variant": "#594139",
+            "primary-fixed-dim": "#ffb59f",
+            "inverse-primary": "#ffb59f",
+            "surface-dim": "#e3d8d0",
+            "surface-tint": "#a43d1b",
+            "background": "#fff8f4",
+            "secondary-container": "#ffdbd0",
+            "on-primary-container": "#ffa286",
+            "outline-variant": "#dec0b8",
+            "surface-container-low": "#fdf2ea",
+            "error-container": "#ffdad6",
+            "on-error-container": "#93000a",
+            "surface-variant": "#ebe1d9",
+            "surface-container-lowest": "#ffffff",
+            "on-tertiary-container": "#98baff",
+            "error": "#ba1a1a",
+            "secondary-fixed": "#ffdbd0",
+            "surface-bright": "#fff8f4",
+            "on-surface-variant": "#57423c",
+            "tertiary-fixed": "#d7e2ff",
+            "on-background": "#201b16",
+            "on-primary": "#ffffff",
+            "on-secondary-fixed": "#2a1711",
+            "on-tertiary-fixed": "#001a40",
+            "surface-container": "#f7ece4",
+            "tertiary-container": "#004898",
+            "outline": "#8b716a",
+            "on-tertiary-fixed-variant": "#004491",
+            "inverse-surface": "#352f2a",
+            "on-tertiary": "#ffffff",
+            "primary-container": "#882907",
+            "on-primary-fixed-variant": "#832604",
+            "on-secondary": "#ffffff",
+            "on-error": "#ffffff"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "gutter": "1.5rem",
+            "space-xl": "2.5rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "margin": "3rem",
+            "space-xs": "0.25rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "quote-client": [
+              "Gelasio"
+            ],
+            "display-xl": [
+              "Bodoni Moda"
+            ],
+            "body-sm": [
+              "Raleway"
+            ],
+            "headline-lg": [
+              "Bodoni Moda"
+            ],
+            "quote-editorial": [
+              "Gelasio"
+            ],
+            "body-md": [
+              "Raleway"
+            ],
+            "headline-md": [
+              "Bodoni Moda"
+            ],
+            "label-md": [
+              "Raleway"
+            ],
+            "label-lg": [
+              "Raleway"
+            ],
+            "label-sm": [
+              "Raleway"
+            ],
+            "body-lg": [
+              "Raleway"
+            ],
+            "headline-sm": [
+              "Bodoni Moda"
+            ]
+          },
+          "fontSize": {
+            "quote-client": [
+              "15px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "400"
+              }
+            ],
+            "display-xl": [
+              "48px",
+              {
+                "lineHeight": "56px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "500"
+              }
+            ],
+            "body-sm": [
+              "13px",
+              {
+                "lineHeight": "20px",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-lg": [
+              "36px",
+              {
+                "lineHeight": "44px",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "500"
+              }
+            ],
+            "quote-editorial": [
+              "18px",
+              {
+                "lineHeight": "28px",
+                "fontWeight": "400"
+              }
+            ],
+            "body-md": [
+              "14px",
+              {
+                "lineHeight": "22px",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-md": [
+              "28px",
+              {
+                "lineHeight": "36px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "500"
+              }
+            ],
+            "label-md": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.02em",
+                "fontWeight": "600"
+              }
+            ],
+            "label-lg": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "letterSpacing": "0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "label-sm": [
+              "11px",
+              {
+                "lineHeight": "14px",
+                "letterSpacing": "0.02em",
+                "fontWeight": "500"
+              }
+            ],
+            "body-lg": [
+              "16px",
+              {
+                "lineHeight": "26px",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-sm": [
+              "22px",
+              {
+                "lineHeight": "30px",
+                "fontWeight": "500"
+              }
+            ]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+      vertical-align: middle;
+    }
+
+    /* Soft inset neumorphic paste well with warm umber shadow (#D7C3B5) and crisp top-left highlight (#FFFFFF) */
+    .paste-well-inset {
+      box-shadow:
+        inset 4px 4px 10px rgba(215, 195, 181, 0.55),
+        inset -4px -4px 10px rgba(255, 255, 255, 0.85);
+    }
+
+    /* Warm diffused elevation for primary action */
+    .warm-elevation {
+      box-shadow: 0 4px 14px rgba(215, 195, 181, 0.5);
+    }
+  </style>
+</head>
+<body class="bg-surface-container text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed min-h-screen flex">
+<!-- Left Sidebar (248px fixed width) -->
+<aside class="w-[248px] shrink-0 bg-surface border-r border-outline/20 flex flex-col justify-between min-h-screen px-space-lg py-space-lg">
+<div class="space-y-space-lg">
+<!-- Brand Wordmark -->
+<div class="pt-space-xs">
+<a class="font-headline-sm text-headline-sm text-on-surface tracking-tight block" href="#">
+          BriefReady
+        </a>
+</div>
+<!-- Primary Sidebar CTA -->
+<div>
+<button class="w-full bg-primary-container text-on-primary rounded-full py-2.5 px-space-md font-label-lg text-label-lg flex items-center justify-center gap-space-sm hover:bg-primary transition-colors duration-150 active:scale-[0.98]" type="button">
+<span class="material-symbols-outlined">add</span>
+<span>New request</span>
+</button>
+</div>
+<!-- Primary Navigation -->
+<nav aria-label="Main navigation" class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2 rounded-full font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60 transition-colors" href="#">
+<span class="material-symbols-outlined">edit_document</span>
+<span>New request</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-full font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60 transition-colors" href="#">
+<span class="material-symbols-outlined">history</span>
+<span>History</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-full font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60 transition-colors" href="#">
+<span class="material-symbols-outlined">radar</span>
+<span>Radar</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2 rounded-full font-body-md text-body-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high/60 transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+<!-- Divider -->
+<div class="border-t border-outline/20 pt-space-md">
+<p class="px-3 mb-space-sm font-label-md text-label-md text-on-surface-variant">Recent</p>
+<ul class="space-y-1">
+<li>
+<a class="block px-3 py-2 rounded-[14px] bg-surface-container-high border border-outline/20" href="#">
+<div class="font-label-lg text-label-lg text-on-surface">Bakery website</div>
+<div class="font-body-sm text-body-sm text-primary-container">Waiting 2/9</div>
+</a>
+</li>
+<li>
+<a class="block px-3 py-2 rounded-[14px] hover:bg-surface-container-high/50 transition-colors" href="#">
+<div class="font-body-md text-body-md text-on-surface">Logo refresh</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Brief ready 8/9</div>
+</a>
+</li>
+<li>
+<a class="block px-3 py-2 rounded-[14px] hover:bg-surface-container-high/50 transition-colors" href="#">
+<div class="font-body-md text-body-md text-on-surface">Saturday market poster</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant">Agreed 9/9</div>
+</a>
+</li>
+</ul>
+</div>
+</div>
+<!-- User Row -->
+<div class="border-t border-outline/20 pt-space-md flex items-center gap-3 px-1">
+<div class="w-8 h-8 rounded-full bg-surface-container-high border border-outline/20 flex items-center justify-center font-label-md text-label-md text-on-surface-variant shrink-0">
+        EV
+      </div>
+<div class="min-w-0">
+<p class="font-body-sm text-body-sm text-on-surface truncate">Elena Vance · Design Lead</p>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 min-w-0 px-margin py-space-xl">
+<div class="max-w-[1120px] mx-auto">
+<!-- Header -->
+<header class="flex items-center justify-between gap-space-md mb-space-xl">
+<div class="flex items-center gap-space-md">
+<button aria-label="Go back" class="w-10 h-10 rounded-full bg-surface border border-outline/20 flex items-center justify-center text-on-surface hover:bg-surface-container-high transition-colors shrink-0" type="button">
+<span class="material-symbols-outlined">arrow_back</span>
+</button>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">
+            Paste the client's reply
+          </h1>
+</div>
+<button class="inline-flex items-center gap-2 rounded-full bg-surface border border-outline/20 px-space-md py-space-xs font-label-md text-label-md text-on-surface-variant hover:text-on-surface hover:bg-surface-container-high transition-colors" id="toggle-questions-btn" type="button">
+<span class="material-symbols-outlined">format_list_numbered</span>
+<span>8 questions</span>
+<span class="material-symbols-outlined">expand_more</span>
+</button>
+</header>
+<!-- Two-column asymmetric layout (5/7 grid) -->
+<div class="grid grid-cols-12 gap-gutter items-start">
+<!-- Left Column (5 cols): Quiet Reference Card -->
+<section class="col-span-12 lg:col-span-5 bg-surface border border-outline/20 rounded-[20px] p-space-lg" id="questions-card">
+<div class="flex items-center justify-between pb-space-md mb-space-md border-b border-outline/20">
+<h2 class="font-label-lg text-label-lg text-on-surface">Questions you sent</h2>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Bakery website</span>
+</div>
+<ol class="divide-y divide-outline/20">
+<li class="py-space-sm flex items-start justify-between gap-3">
+<div class="flex items-baseline gap-2.5">
+<span class="font-body-sm text-body-sm text-on-surface-variant shrink-0">1.</span>
+<span class="font-body-sm text-body-sm text-on-surface">How many pages or screens should the site have?</span>
+</div>
+<span class="shrink-0 rounded-full bg-primary-container text-on-primary px-2 py-0.5 font-label-sm text-label-sm">P1</span>
+</li>
+<li class="py-space-sm flex items-start justify-between gap-3">
+<div class="flex items-baseline gap-2.5">
+<span class="font-body-sm text-body-sm text-on-surface-variant shrink-0">2.</span>
+<span class="font-body-sm text-body-sm text-on-surface">What is the real deadline behind 'ASAP'?</span>
+</div>
+<span class="shrink-0 rounded-full bg-primary-container text-on-primary px-2 py-0.5 font-label-sm text-label-sm">P1</span>
+</li>
+<li class="py-space-sm flex items-start justify-between gap-3">
+<div class="flex items-baseline gap-2.5">
+<span class="font-body-sm text-body-sm text-on-surface-variant shrink-0">3.</span>
+<span class="font-body-sm text-body-sm text-on-surface">What is your budget range?</span>
+</div>
+<span class="shrink-0 rounded-full bg-secondary-container text-on-secondary-fixed-variant px-2 py-0.5 font-label-sm text-label-sm">P2</span>
+</li>
+<li class="py-space-sm flex items-start justify-between gap-3">
+<div class="flex items-baseline gap-2.5">
+<span class="font-body-sm text-body-sm text-on-surface-variant shrink-0">4.</span>
+<span class="font-body-sm text-body-sm text-on-surface">Can you share 2 websites whose look you admire?</span>
+</div>
+<span class="shrink-0 rounded-full border border-outline/40 text-on-surface-variant px-2 py-0.5 font-label-sm text-label-sm">P3</span>
+</li>
+<li class="py-space-sm flex items-start justify-between gap-3">
+<div class="flex items-baseline gap-2.5">
+<span class="font-body-sm text-body-sm text-on-surface-variant shrink-0">5.</span>
+<span class="font-body-sm text-body-sm text-on-surface">Who is the primary audience for the bakery site?</span>
+</div>
+<span class="shrink-0 rounded-full bg-secondary-container text-on-secondary-fixed-variant px-2 py-0.5 font-label-sm text-label-sm">P2</span>
+</li>
+<li class="py-space-sm flex items-start justify-between gap-3">
+<div class="flex items-baseline gap-2.5">
+<span class="font-body-sm text-body-sm text-on-surface-variant shrink-0">6.</span>
+<span class="font-body-sm text-body-sm text-on-surface">Will you provide product photography and copy?</span>
+</div>
+<span class="shrink-0 rounded-full bg-secondary-container text-on-secondary-fixed-variant px-2 py-0.5 font-label-sm text-label-sm">P2</span>
+</li>
+<li class="py-space-sm flex items-start justify-between gap-3">
+<div class="flex items-baseline gap-2.5">
+<span class="font-body-sm text-body-sm text-on-surface-variant shrink-0">7.</span>
+<span class="font-body-sm text-body-sm text-on-surface">Do you have a preferred platform or hosting?</span>
+</div>
+<span class="shrink-0 rounded-full border border-outline/40 text-on-surface-variant px-2 py-0.5 font-label-sm text-label-sm">P3</span>
+</li>
+<li class="pt-space-sm flex items-start justify-between gap-3">
+<div class="flex items-baseline gap-2.5">
+<span class="font-body-sm text-body-sm text-on-surface-variant shrink-0">8.</span>
+<span class="font-body-sm text-body-sm text-on-surface">Who will give final sign-off on the design?</span>
+</div>
+<span class="shrink-0 rounded-full border border-outline/40 text-on-surface-variant px-2 py-0.5 font-label-sm text-label-sm">P3</span>
+</li>
+</ol>
+</section>
+<!-- Right Column (7 cols): Soft Inset Neumorphic Paste Well -->
+<section class="col-span-12 lg:col-span-7 flex flex-col">
+<div class="bg-surface-container-low rounded-[14px] paste-well-inset p-space-xl border border-outline/10">
+<label class="sr-only" for="client-reply-input">Client's reply</label>
+<textarea class="w-full bg-transparent border-0 p-0 focus:ring-0 focus:outline-none resize-none font-quote-editorial text-quote-editorial text-on-surface placeholder:text-on-surface-variant/60" id="client-reply-input" maxlength="20000" placeholder="Paste the client's email or message here..." rows="11">5 pages: home, menu, order, about, contact. We need it live by 20 December. Budget is around £2,500–£3,000. Our audience is local families and wedding cake buyers. We love clean serif menus like Tartine Bakery.</textarea>
+</div>
+<!-- Action Row -->
+<div class="flex items-center justify-between mt-space-md">
+<span class="font-body-sm text-body-sm text-on-surface-variant" id="char-counter">
+              226 / 20,000
+            </span>
+<button class="rounded-full bg-primary-container text-on-primary px-space-lg py-2.5 font-label-lg text-label-lg warm-elevation hover:bg-primary transition-colors duration-150 active:scale-[0.98]" type="button">
+              Merge answers
+            </button>
+</div>
+<!-- Quiet Note -->
+<div class="mt-space-md flex items-center gap-2 text-on-surface-variant">
+<span class="material-symbols-outlined">lock</span>
+<p class="font-body-sm text-body-sm">
+              Nothing is overwritten without asking you.
+            </p>
+</div>
+</section>
+</div>
+</div>
+</main>
+<script>
+    const textarea = document.getElementById('client-reply-input');
+    const counter = document.getElementById('char-counter');
+    const toggleBtn = document.getElementById('toggle-questions-btn');
+    const questionsCard = document.getElementById('questions-card');
+
+    if (textarea && counter) {
+      const updateCount = () => {
+        const len = textarea.value.length;
+        counter.textContent = `${len.toLocaleString()} / 20,000`;
+      };
+      textarea.addEventListener('input', updateCount);
+      updateCount();
+    }
+
+    if (toggleBtn && questionsCard) {
+      toggleBtn.addEventListener('click', () => {
+        questionsCard.classList.toggle('hidden');
+      });
+    }
+  </script>
+</body></html>

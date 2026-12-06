@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BriefReady — Bakery website (Request)</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&amp;family=Gelasio:ital,wght@0,400..600;1,400..600&amp;family=Raleway:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface": "#fff8f4",
+            "surface-container-lowest": "#ffffff",
+            "primary-container": "#882907",
+            "secondary": "#735850",
+            "on-primary": "#ffffff",
+            "surface-bright": "#fff8f4",
+            "surface-container-highest": "#ebe1d9",
+            "tertiary-fixed": "#d7e2ff",
+            "on-primary-container": "#ffa286",
+            "inverse-on-surface": "#faefe7",
+            "on-tertiary-container": "#98baff",
+            "surface-container-high": "#f1e6de",
+            "on-secondary": "#ffffff",
+            "surface-variant": "#ebe1d9",
+            "secondary-fixed-dim": "#e1bfb5",
+            "primary-fixed": "#ffdbd0",
+            "surface-dim": "#e3d8d0",
+            "on-secondary-fixed-variant": "#594139",
+            "on-error-container": "#93000a",
+            "surface-tint": "#a43d1b",
+            "inverse-surface": "#352f2a",
+            "on-primary-fixed": "#3a0a00",
+            "surface-container-low": "#fdf2ea",
+            "on-tertiary-fixed": "#001a40",
+            "error": "#ba1a1a",
+            "secondary-fixed": "#ffdbd0",
+            "tertiary-container": "#004898",
+            "error-container": "#ffdad6",
+            "on-primary-fixed-variant": "#832604",
+            "on-secondary-container": "#795e56",
+            "on-surface-variant": "#57423c",
+            "on-background": "#201b16",
+            "on-tertiary-fixed-variant": "#004491",
+            "tertiary-fixed-dim": "#acc7ff",
+            "on-surface": "#201b16",
+            "primary-fixed-dim": "#ffb59f",
+            "inverse-primary": "#ffb59f",
+            "outline": "#8b716a",
+            "tertiary": "#00326d",
+            "secondary-container": "#ffdbd0",
+            "primary": "#641800",
+            "on-tertiary": "#ffffff",
+            "on-secondary-fixed": "#2a1711",
+            "outline-variant": "#dec0b8",
+            "on-error": "#ffffff",
+            "background": "#fff8f4",
+            "surface-container": "#f7ece4"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2.5rem",
+            "space-xs": "0.25rem",
+            "margin": "3rem",
+            "gutter": "1.5rem",
+            "space-md": "1rem",
+            "space-sm": "0.5rem",
+            "space-lg": "1.5rem"
+          },
+          "fontFamily": {
+            "label-md": ["Raleway"],
+            "body-lg": ["Raleway"],
+            "headline-md": ["Bodoni Moda"],
+            "body-md": ["Raleway"],
+            "headline-lg": ["Bodoni Moda"],
+            "quote-editorial": ["Gelasio"],
+            "headline-sm": ["Bodoni Moda"],
+            "label-sm": ["Raleway"],
+            "body-sm": ["Raleway"],
+            "quote-client": ["Gelasio"],
+            "display-xl": ["Bodoni Moda"],
+            "label-lg": ["Raleway"]
+          },
+          "fontSize": {
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "500" }],
+            "quote-editorial": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "headline-sm": ["22px", { "lineHeight": "30px", "fontWeight": "500" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "quote-client": ["15px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "display-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+      vertical-align: middle;
+    }
+
+    /* Subtle tactile paper grain without data-URI */
+    .paper-grain {
+      background-image:
+        radial-gradient(rgba(139, 113, 106, 0.04) 1px, transparent 0),
+        radial-gradient(rgba(139, 113, 106, 0.03) 1px, transparent 0);
+      background-size: 24px 24px;
+      background-position: 0 0, 12px 12px;
+    }
+
+    .warm-shadow {
+      box-shadow: 0 12px 32px -8px rgba(215, 195, 181, 0.55), 0 2px 6px -1px rgba(215, 195, 181, 0.3);
+    }
+
+    /* Semantic status tokens */
+    .status-confirmed {
+      background-color: #D6EFE0;
+      color: #1B5E3F;
+    }
+    .status-unclear {
+      background-color: #F7E8C4;
+      color: #6B4E1B;
+    }
+    .status-missing {
+      background-color: #F6DFDC;
+      color: #8F3A36;
+    }
+
+    /* Editorial inline markup */
+    .markup-confirmed {
+      border-bottom: 2px solid #1B5E3F;
+      padding-bottom: 1px;
+    }
+    .markup-unclear {
+      background-color: #F7E8C4;
+      padding: 1px 4px;
+      border-radius: 4px;
+    }
+    .markup-selected {
+      background-color: #F7E8C4;
+      padding: 1px 5px;
+      border-radius: 4px;
+      outline: 1.5px solid #882907;
+      outline-offset: 1px;
+    }
+    .margin-note {
+      color: #8F3A36;
+    }
+  </style>
+</head>
+<body class="bg-surface-container text-on-surface antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<div class="flex min-h-screen w-full max-w-[1440px] mx-auto">
+<!-- Left Sidebar (248px) -->
+<aside class="w-[248px] shrink-0 bg-surface border-r border-outline/20 flex flex-col justify-between py-space-lg px-space-md">
+<div>
+<!-- Brand & Primary Action -->
+<div class="px-space-sm mb-space-lg">
+<a class="block font-headline-sm text-headline-sm font-bold tracking-tight text-on-surface mb-space-md" href="#">
+            BriefReady
+          </a>
+<button class="w-full bg-primary-container text-on-primary rounded-full py-2.5 px-space-md font-label-lg text-label-lg flex items-center justify-center gap-space-xs hover:bg-primary transition-colors duration-150 active:scale-95" type="button">
+<span>+ New request</span>
+</button>
+</div>
+<!-- Primary Navigation -->
+<nav aria-label="Primary" class="space-y-1 mb-space-xl">
+<a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-high/60 hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined">add_circle</span>
+<span>New request</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-high/60 hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined">history</span>
+<span>History</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-high/60 hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined">radar</span>
+<span>Radar</span>
+</a>
+<a class="flex items-center gap-space-sm px-space-sm py-2 rounded-lg font-body-md text-body-md text-on-surface-variant hover:bg-surface-container-high/60 hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+<!-- Recent Section -->
+<div class="px-space-sm">
+<h2 class="font-label-sm text-label-sm text-on-surface-variant mb-space-sm">Recent</h2>
+<ul class="space-y-1">
+<li>
+<a class="block px-space-sm py-2.5 rounded-xl bg-surface-container-high border border-outline/20" href="#">
+<div class="font-label-lg text-label-lg text-on-surface truncate">Bakery website</div>
+<div class="font-body-sm text-body-sm text-primary-container mt-0.5">Waiting 2/9</div>
+</a>
+</li>
+<li>
+<a class="block px-space-sm py-2.5 rounded-xl hover:bg-surface-container-high/50 transition-colors" href="#">
+<div class="font-body-md text-body-md text-on-surface truncate">Logo refresh</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Brief ready 8/9</div>
+</a>
+</li>
+<li>
+<a class="block px-space-sm py-2.5 rounded-xl hover:bg-surface-container-high/50 transition-colors" href="#">
+<div class="font-body-md text-body-md text-on-surface truncate">Saturday market poster</div>
+<div class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Agreed 9/9</div>
+</a>
+</li>
+</ul>
+</div>
+</div>
+<!-- Bottom User Row -->
+<div class="pt-space-md border-t border-outline/20 px-space-sm flex items-center gap-space-sm">
+<div class="w-8 h-8 rounded-full bg-surface-container-highest border border-outline/20 flex items-center justify-center font-label-md text-label-md text-on-surface shrink-0">
+          EV
+        </div>
+<div class="min-w-0">
+<p class="font-body-sm text-body-sm text-on-surface truncate">Elena Vance · Design Lead</p>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 bg-surface-container paper-grain px-margin py-space-xl">
+<div class="max-w-[1120px] mx-auto">
+<!-- Request Header -->
+<header class="mb-space-lg">
+<div class="flex items-center justify-between gap-space-md mb-space-md">
+<div class="flex items-center gap-space-md">
+<a aria-label="Back to requests" class="w-9 h-9 rounded-full border border-outline/20 bg-surface flex items-center justify-center text-on-surface hover:bg-surface-container-high transition-colors" href="#">
+<span class="material-symbols-outlined">arrow_back</span>
+</a>
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Bakery website</h1>
+<span class="inline-flex items-center rounded-full bg-surface border border-outline/20 px-3 py-1 font-label-md text-label-md text-on-surface-variant">
+                Ready 2/9
+              </span>
+</div>
+<button class="rounded-full border border-outline/20 bg-surface px-5 py-2 font-label-lg text-label-lg text-on-surface hover:bg-surface-container-high transition-colors active:scale-95" type="button">
+              Export
+            </button>
+</div>
+<!-- Text Tabs -->
+<nav aria-label="Request sections" class="flex items-center gap-space-lg border-b border-outline/20">
+<a class="pb-3 border-b-2 border-primary-container font-label-lg text-label-lg text-on-surface" href="#">
+              Request
+            </a>
+<a class="pb-3 border-b-2 border-transparent font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" href="#">
+              Findings
+            </a>
+<a class="pb-3 border-b-2 border-transparent font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" href="#">
+              Questions
+            </a>
+<a class="pb-3 border-b-2 border-transparent font-body-md text-body-md text-on-surface-variant hover:text-on-surface transition-colors" href="#">
+              Brief
+            </a>
+</nav>
+</header>
+<!-- Summary Row of Status Chips -->
+<div class="flex flex-wrap items-center gap-space-sm mb-space-lg">
+<span class="status-confirmed inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-label-md text-label-md">
+<span class="material-symbols-outlined">check_circle</span>
+<span>Confirmed 2</span>
+</span>
+<span class="status-unclear inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-label-md text-label-md">
+<span class="material-symbols-outlined">warning</span>
+<span>Unclear 6</span>
+</span>
+<span class="status-missing inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-label-md text-label-md">
+<span class="material-symbols-outlined">cancel</span>
+<span>Missing 9</span>
+</span>
+</div>
+<!-- 8/4 Asymmetric Grid -->
+<div class="grid grid-cols-12 gap-gutter items-start">
+<!-- Left: 8 cols Paper Document Card -->
+<section class="col-span-8 relative">
+<div class="bg-surface-container-low paper-grain rounded-[20px] border border-outline/20 warm-shadow p-space-xl">
+<div class="grid grid-cols-[24px_1fr_72px] gap-x-space-md items-start">
+<!-- Line Numbers Column -->
+<div class="select-none font-label-sm text-label-sm text-outline/70 leading-[34px] text-right pt-0.5 space-y-0">
+<div>1</div>
+<div>2</div>
+<div>3</div>
+</div>
+<!-- Client Message Body in Gelasio 20px -->
+<div class="font-quote-client text-[20px] leading-[34px] text-on-surface">
+                  Hi! We need a <span class="markup-confirmed">modern website for our bakery</span> <span class="markup-unclear">quickly</span>. It needs to look <span class="markup-unclear">premium</span> and stay <span class="markup-unclear">flexible</span> so customers can <span class="markup-confirmed">order cakes online</span>. Need this <button class="markup-selected cursor-pointer font-quote-client text-[20px] leading-[34px] text-on-surface" id="asap-trigger" type="button">ASAP</button>.
+                </div>
+<!-- Right Margin Notes -->
+<div class="font-label-sm text-label-sm margin-note leading-[34px] text-right select-none">
+<div class="pt-0.5">pages?</div>
+<div class="mt-[34px]">deadline?</div>
+</div>
+</div>
+</div>
+<!-- Anchored Popover Card for "ASAP" -->
+<div class="mt-4 ml-auto mr-12 w-[340px] bg-surface rounded-[20px] border border-outline/20 warm-shadow p-space-lg relative z-10" id="asap-popover">
+<div class="flex items-center justify-between gap-space-sm mb-space-sm">
+<span class="status-unclear inline-flex items-center gap-1.5 rounded-full px-3 py-1 font-label-md text-label-md">
+<span class="material-symbols-outlined">warning</span>
+<span>Unclear</span>
+</span>
+<span class="font-body-sm text-body-sm text-on-surface-variant">No date given</span>
+</div>
+<div class="mt-space-md mb-space-lg">
+<div class="font-label-sm text-label-sm text-on-surface-variant mb-1">Suggested question</div>
+<p class="font-body-lg text-body-lg text-on-surface font-medium">What is the real deadline?</p>
+</div>
+<div class="flex items-center justify-end gap-space-sm">
+<button class="rounded-full px-4 py-2 font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container-high transition-colors" id="dismiss-btn" type="button">
+                  Dismiss
+                </button>
+<button class="rounded-full bg-primary-container text-on-primary px-4 py-2 font-label-lg text-label-lg hover:bg-primary transition-colors active:scale-95" id="add-question-btn" type="button">
+                  Add to questions
+                </button>
+</div>
+</div>
+</section>
+<!-- Right: 4 cols Compact Readiness Card -->
+<aside class="col-span-4 bg-surface rounded-[20px] border border-outline/20 p-space-lg">
+<div class="flex items-center gap-space-md mb-space-lg">
+<!-- Small Circular Dial -->
+<div class="relative w-16 h-16 shrink-0 flex items-center justify-center">
+<svg aria-hidden="true" class="w-16 h-16 -rotate-90" viewbox="0 0 64 64">
+<circle cx="32" cy="32" fill="none" r="27" stroke="#EBE1D9" stroke-width="4"></circle>
+<circle cx="32" cy="32" fill="none" r="27" stroke="#882907" stroke-dasharray="169.65" stroke-dashoffset="131.95" stroke-linecap="round" stroke-width="4"></circle>
+</svg>
+<span class="absolute font-headline-sm text-headline-sm text-on-surface">2/9</span>
+</div>
+<div>
+<h2 class="font-label-lg text-label-lg text-on-surface">Brief readiness</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">2 of 9 essentials confirmed</p>
+</div>
+</div>
+<!-- Legend -->
+<ul class="divide-y divide-outline/20 border-t border-b border-outline/20 mb-space-md">
+<li class="py-2.5 flex items-center justify-between">
+<span class="inline-flex items-center gap-2 font-body-md text-body-md text-on-surface">
+<span class="material-symbols-outlined text-[#1B5E3F]">check_circle</span>
+<span>Confirmed</span>
+</span>
+<span class="font-label-md text-label-md text-on-surface-variant">2</span>
+</li>
+<li class="py-2.5 flex items-center justify-between">
+<span class="inline-flex items-center gap-2 font-body-md text-body-md text-on-surface">
+<span class="material-symbols-outlined text-[#6B4E1B]">warning</span>
+<span>Unclear</span>
+</span>
+<span class="font-label-md text-label-md text-on-surface-variant">6</span>
+</li>
+<li class="py-2.5 flex items-center justify-between">
+<span class="inline-flex items-center gap-2 font-body-md text-body-md text-on-surface">
+<span class="material-symbols-outlined text-[#8F3A36]">cancel</span>
+<span>Missing</span>
+</span>
+<span class="font-label-md text-label-md text-on-surface-variant">9</span>
+</li>
+</ul>
+<a class="inline-flex items-center font-label-lg text-label-lg text-primary-container hover:text-primary transition-colors" href="#">
+              See all 9 essentials →
+            </a>
+</aside>
+</div>
+</div>
+</main>
+</div>
+<script>
+    const asapTrigger = document.getElementById('asap-trigger');
+    const asapPopover = document.getElementById('asap-popover');
+    const dismissBtn = document.getElementById('dismiss-btn');
+    const addQuestionBtn = document.getElementById('add-question-btn');
+
+    asapTrigger.addEventListener('click', () => {
+      asapPopover.classList.toggle('hidden');
+    });
+
+    dismissBtn.addEventListener('click', () => {
+      asapPopover.classList.add('hidden');
+    });
+
+    addQuestionBtn.addEventListener('click', () => {
+      addQuestionBtn.textContent = 'Added';
+      addQuestionBtn.classList.remove('bg-primary-container');
+      addQuestionBtn.classList.add('bg-on-surface');
+      setTimeout(() => {
+        asapPopover.classList.add('hidden');
+      }, 600);
+    });
+  </script>
+</body></html>

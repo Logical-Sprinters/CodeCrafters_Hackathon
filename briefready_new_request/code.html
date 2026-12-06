@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BriefReady — New request</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..600&amp;family=Gelasio:ital,wght@0,400..600;1,400..600&amp;family=Raleway:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-tint": "#a43d1b",
+            "background": "#fff8f4",
+            "primary-fixed": "#ffdbd0",
+            "inverse-surface": "#352f2a",
+            "primary": "#641800",
+            "tertiary-fixed-dim": "#acc7ff",
+            "on-primary": "#ffffff",
+            "primary-container": "#882907",
+            "on-secondary": "#ffffff",
+            "on-secondary-fixed": "#2a1711",
+            "secondary-container": "#ffdbd0",
+            "surface-container-highest": "#ebe1d9",
+            "secondary-fixed-dim": "#e1bfb5",
+            "on-primary-container": "#ffa286",
+            "surface-container-lowest": "#ffffff",
+            "on-secondary-fixed-variant": "#594139",
+            "tertiary-container": "#004898",
+            "secondary-fixed": "#ffdbd0",
+            "outline-variant": "#dec0b8",
+            "on-tertiary": "#ffffff",
+            "error": "#ba1a1a",
+            "surface-bright": "#fff8f4",
+            "surface": "#fff8f4",
+            "primary-fixed-dim": "#ffb59f",
+            "surface-container-high": "#f1e6de",
+            "on-tertiary-container": "#98baff",
+            "tertiary": "#00326d",
+            "on-secondary-container": "#795e56",
+            "on-background": "#201b16",
+            "on-primary-fixed-variant": "#832604",
+            "on-error": "#ffffff",
+            "tertiary-fixed": "#d7e2ff",
+            "on-tertiary-fixed-variant": "#004491",
+            "on-primary-fixed": "#3a0a00",
+            "surface-variant": "#ebe1d9",
+            "inverse-primary": "#ffb59f",
+            "outline": "#8b716a",
+            "on-surface": "#201b16",
+            "on-surface-variant": "#57423c",
+            "surface-container": "#f7ece4",
+            "surface-container-low": "#fdf2ea",
+            "on-tertiary-fixed": "#001a40",
+            "secondary": "#735850",
+            "error-container": "#ffdad6",
+            "on-error-container": "#93000a",
+            "surface-dim": "#e3d8d0",
+            "inverse-on-surface": "#faefe7"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-xl": "2.5rem",
+            "margin": "3rem",
+            "space-sm": "0.5rem",
+            "space-xs": "0.25rem",
+            "gutter": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-md": "1rem"
+          },
+          "fontFamily": {
+            "headline-md": ["Bodoni Moda"],
+            "headline-sm": ["Bodoni Moda"],
+            "headline-lg": ["Bodoni Moda"],
+            "label-lg": ["Raleway"],
+            "quote-client": ["Gelasio"],
+            "label-sm": ["Raleway"],
+            "display-xl": ["Bodoni Moda"],
+            "quote-editorial": ["Gelasio"],
+            "body-lg": ["Raleway"],
+            "body-sm": ["Raleway"],
+            "label-md": ["Raleway"],
+            "body-md": ["Raleway"]
+          },
+          "fontSize": {
+            "headline-md": ["28px", { "lineHeight": "36px", "letterSpacing": "-0.01em", "fontWeight": "500" }],
+            "headline-sm": ["22px", { "lineHeight": "30px", "fontWeight": "500" }],
+            "headline-lg": ["36px", { "lineHeight": "44px", "letterSpacing": "-0.015em", "fontWeight": "500" }],
+            "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600" }],
+            "quote-client": ["15px", { "lineHeight": "24px", "fontWeight": "400" }],
+            "label-sm": ["11px", { "lineHeight": "14px", "letterSpacing": "0.02em", "fontWeight": "500" }],
+            "display-xl": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "500" }],
+            "quote-editorial": ["18px", { "lineHeight": "28px", "fontWeight": "400" }],
+            "body-lg": ["16px", { "lineHeight": "26px", "fontWeight": "400" }],
+            "body-sm": ["13px", { "lineHeight": "20px", "fontWeight": "400" }],
+            "label-md": ["12px", { "lineHeight": "16px", "letterSpacing": "0.02em", "fontWeight": "600" }],
+            "body-md": ["14px", { "lineHeight": "22px", "fontWeight": "400" }]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+      vertical-align: middle;
+    }
+    .paste-well-inset {
+      box-shadow: inset 3px 3px 8px rgba(215, 195, 181, 0.55), inset -3px -3px 8px rgba(255, 255, 255, 0.9);
+    }
+    .paste-well-inset:focus-within {
+      box-shadow: inset 3px 3px 8px rgba(215, 195, 181, 0.65), inset -3px -3px 8px rgba(255, 255, 255, 0.95);
+    }
+  </style>
+</head>
+<body class="bg-surface-container text-on-surface antialiased min-h-screen flex">
+<!-- Left Sidebar (248px) -->
+<aside class="w-[248px] shrink-0 bg-surface border-r border-outline/20 flex flex-col justify-between min-h-screen px-space-lg py-space-lg">
+<div>
+<!-- Brand Wordmark -->
+<div class="mb-space-lg px-space-xs">
+<a class="font-headline-sm text-headline-sm text-on-surface tracking-tight" href="#">BriefReady</a>
+</div>
+<!-- Primary Action -->
+<button class="w-full bg-primary-container text-on-primary rounded-full py-2.5 px-space-md font-label-lg text-label-lg flex items-center justify-center gap-2 hover:opacity-95 active:scale-[0.98] transition-all mb-space-lg" type="button">
+<span class="material-symbols-outlined">add</span>
+<span>New request</span>
+</button>
+<!-- Navigation -->
+<nav aria-label="Primary" class="space-y-1 mb-space-xl">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl bg-surface-container text-primary-container font-label-lg text-label-lg" href="#">
+<span class="material-symbols-outlined">edit_note</span>
+<span>New request</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">history</span>
+<span>History</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">radar</span>
+<span>Radar</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl text-on-surface-variant hover:bg-surface-container-low hover:text-on-surface transition-colors font-body-md text-body-md" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+<!-- Recent Section -->
+<div class="pt-space-md border-t border-outline/20">
+<p class="font-label-sm text-label-sm text-on-surface-variant px-3 mb-space-sm">Recent</p>
+<ul class="space-y-1">
+<li>
+<a class="block px-3 py-2 rounded-lg hover:bg-surface-container-low transition-colors" href="#">
+<div class="font-body-md text-body-md text-on-surface truncate">Bakery website</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Waiting 2/9</div>
+</a>
+</li>
+<li>
+<a class="block px-3 py-2 rounded-lg hover:bg-surface-container-low transition-colors" href="#">
+<div class="font-body-md text-body-md text-on-surface truncate">Logo refresh</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Brief ready 8/9</div>
+</a>
+</li>
+<li>
+<a class="block px-3 py-2 rounded-lg hover:bg-surface-container-low transition-colors" href="#">
+<div class="font-body-md text-body-md text-on-surface truncate">Saturday market poster</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Agreed 9/9</div>
+</a>
+</li>
+</ul>
+</div>
+</div>
+<!-- Bottom User Row -->
+<div class="pt-space-md border-t border-outline/20 flex items-center gap-3 px-2">
+<div class="w-8 h-8 rounded-full bg-secondary-container text-on-secondary-container flex items-center justify-center font-label-md text-label-md shrink-0">
+        EV
+      </div>
+<div class="min-w-0">
+<p class="font-label-md text-label-md text-on-surface truncate">Elena Vance · Design Lead</p>
+</div>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 min-w-0 px-margin py-space-xl">
+<div class="max-w-[1120px] mx-auto">
+<!-- Header -->
+<header class="flex flex-col md:flex-row md:items-end justify-between gap-space-md mb-space-xl">
+<div>
+<p class="font-label-lg text-label-lg text-on-surface-variant mb-1">Good morning, Elena</p>
+<h1 class="font-headline-lg text-headline-lg text-on-surface mb-1">Paste the client's message</h1>
+<p class="font-body-md text-body-md text-on-surface-variant">Chat, email or notes. It all stays on this device.</p>
+</div>
+<div class="shrink-0">
+<span class="inline-flex items-center gap-2 rounded-full bg-surface border border-outline/20 px-4 py-2 font-label-md text-label-md text-on-surface-variant">
+<span class="material-symbols-outlined text-primary-container">mark_chat_unread</span>
+<span>3 briefs awaiting visual direction</span>
+</span>
+</div>
+</header>
+<!-- Main 8/4 Asymmetric Grid -->
+<section class="grid grid-cols-12 gap-gutter mb-space-xl">
+<!-- Left Column (8 cols) -->
+<div class="col-span-12 lg:col-span-8 flex flex-col">
+<!-- Paste Well -->
+<div class="bg-surface-container-low rounded-[14px] paste-well-inset border border-outline/20 p-space-lg flex-1 min-h-[300px] flex flex-col">
+<textarea aria-label="Client message" class="w-full flex-1 bg-transparent border-0 focus:ring-0 p-0 resize-none font-quote-editorial text-quote-editorial text-on-surface placeholder:text-on-surface-variant/60" id="client-message-input" placeholder="Paste the client's email, chat message, or meeting notes here...">Hi! We need a modern website for our bakery quickly. Needs to look premium, be flexible, and let customers order cakes online. Need it ASAP!</textarea>
+</div>
+<!-- Controls Row -->
+<div class="mt-space-md flex flex-wrap items-center justify-between gap-space-sm">
+<div class="flex flex-wrap items-center gap-2">
+<span class="font-label-md text-label-md text-on-surface-variant mr-2" id="char-counter">142 / 20,000</span>
+<button class="rounded-full border border-outline/20 bg-surface px-4 py-2 font-label-lg text-label-lg text-on-surface hover:bg-surface-container-low transition-colors inline-flex items-center gap-1.5" id="btn-paste" type="button">
+<span class="material-symbols-outlined">content_paste</span>
+<span>Paste from clipboard</span>
+</button>
+<button class="rounded-full border border-outline/20 bg-surface px-4 py-2 font-label-lg text-label-lg text-on-surface hover:bg-surface-container-low transition-colors inline-flex items-center gap-1.5" id="btn-upload" type="button">
+<span class="material-symbols-outlined">upload_file</span>
+<span>Upload .txt</span>
+</button>
+<button class="rounded-full border border-outline/20 bg-transparent px-4 py-2 font-label-lg text-label-lg text-on-surface-variant hover:bg-surface hover:text-on-surface transition-colors" id="btn-clear" type="button">
+                Clear
+              </button>
+</div>
+<button class="rounded-full bg-primary-container text-on-primary px-6 py-2.5 font-label-lg text-label-lg hover:opacity-95 active:scale-[0.98] transition-all inline-flex items-center gap-2" type="button">
+<span>Analyse request</span>
+<span class="material-symbols-outlined">arrow_forward</span>
+</button>
+</div>
+</div>
+<!-- Right Column (4 cols) -->
+<div class="col-span-12 lg:col-span-4 flex flex-col">
+<h2 class="font-label-lg text-label-lg text-on-surface-variant mb-space-sm">Try an example</h2>
+<div class="space-y-3 flex-1">
+<!-- Example Card 1 -->
+<button class="example-card w-full text-left bg-surface rounded-[20px] border border-outline/20 p-space-md hover:border-outline/40 transition-colors flex flex-col gap-2" data-example="Hi! We need a modern website for our bakery quickly. Needs to look premium, be flexible, and let customers order cakes online. Need it ASAP!" type="button">
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container">storefront</span>
+<span class="font-label-lg text-label-lg text-on-surface">Bakery website</span>
+</div>
+<span class="inline-flex items-center rounded-full bg-secondary-container text-on-secondary-container px-2.5 py-0.5 font-label-sm text-label-sm">6 unclear · Ready 2/9</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Online cake ordering with a tight launch window.</p>
+</button>
+<!-- Example Card 2 -->
+<button class="example-card w-full text-left bg-surface rounded-[20px] border border-outline/20 p-space-md hover:border-outline/40 transition-colors flex flex-col gap-2" data-example="We want to refresh our studio logo so it feels more timeless and works well on both packaging and social profiles. Open to exploring new typography." type="button">
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container">draw</span>
+<span class="font-label-lg text-label-lg text-on-surface">Logo refresh</span>
+</div>
+<span class="inline-flex items-center rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant px-2.5 py-0.5 font-label-sm text-label-sm">4 unclear · Ready 5/9</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Timeless mark for packaging and digital channels.</p>
+</button>
+<!-- Example Card 3 -->
+<button class="example-card w-full text-left bg-surface rounded-[20px] border border-outline/20 p-space-md hover:border-outline/40 transition-colors flex flex-col gap-2" data-example="Can you design an A2 poster for our neighbourhood autumn market? Needs to list 12 vendors, live music times, and look inviting on shop windows." type="button">
+<div class="flex items-center justify-between gap-2">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary-container">article</span>
+<span class="font-label-lg text-label-lg text-on-surface">Event poster</span>
+</div>
+<span class="inline-flex items-center rounded-full bg-surface-container-high text-on-surface-variant px-2.5 py-0.5 font-label-sm text-label-sm">5 unclear · Ready 3/9</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Print-ready neighbourhood market announcement.</p>
+</button>
+</div>
+</div>
+</section>
+<!-- Continue where you left off -->
+<section class="pt-space-lg border-t border-outline/20">
+<h2 class="font-label-lg text-label-lg text-on-surface-variant mb-space-md">Continue where you left off</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<!-- Recent Card 1 -->
+<a class="bg-surface rounded-[20px] border border-outline/20 p-space-lg hover:border-outline/40 transition-colors flex items-start justify-between gap-space-md" href="#">
+<div>
+<div class="font-label-lg text-label-lg text-on-surface mb-1">Logo refresh</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">Packaging &amp; social typography · Updated 2 hours ago</p>
+</div>
+<span class="inline-flex items-center gap-1.5 rounded-full bg-tertiary-fixed text-on-tertiary-fixed-variant px-3 py-1 font-label-md text-label-md shrink-0">
+<span class="material-symbols-outlined">check_circle</span>
+<span>Brief ready 8/9</span>
+</span>
+</a>
+<!-- Recent Card 2 -->
+<a class="bg-surface rounded-[20px] border border-outline/20 p-space-lg hover:border-outline/40 transition-colors flex items-start justify-between gap-space-md" href="#">
+<div>
+<div class="font-label-lg text-label-lg text-on-surface mb-1">Saturday market poster</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">A2 print layout · Updated yesterday</p>
+</div>
+<span class="inline-flex items-center gap-1.5 rounded-full bg-surface-container-high text-on-surface-variant px-3 py-1 font-label-md text-label-md shrink-0">
+<span class="material-symbols-outlined">verified</span>
+<span>Agreed 9/9</span>
+</span>
+</a>
+</div>
+</section>
+</div>
+</main>
+<script>
+    const textarea = document.getElementById('client-message-input');
+    const counter = document.getElementById('char-counter');
+    const clearBtn = document.getElementById('btn-clear');
+    const exampleCards = document.querySelectorAll('.example-card');
+
+    function updateCounter() {
+      const len = textarea.value.length;
+      counter.textContent = `${len} / 20,000`;
+    }
+
+    textarea.addEventListener('input', updateCounter);
+
+    clearBtn.addEventListener('click', () => {
+      textarea.value = '';
+      updateCounter();
+      textarea.focus();
+    });
+
+    exampleCards.forEach((card) => {
+      card.addEventListener('click', () => {
+        textarea.value = card.getAttribute('data-example') || '';
+        updateCounter();
+        textarea.focus();
+      });
+    });
+
+    updateCounter();
+  </script>
+</body></html>

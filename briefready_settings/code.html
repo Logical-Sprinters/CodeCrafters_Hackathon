@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>BriefReady — Settings</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:ital,opsz,wght@0,6..96,400..700;1,6..96,400..700&amp;family=Gelasio:ital,wght@0,400..600;1,400..600&amp;family=Raleway:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+            "surface-dim": "#e3d8d0",
+            "tertiary": "#00326d",
+            "on-secondary": "#ffffff",
+            "surface-container-highest": "#ebe1d9",
+            "surface-container-lowest": "#ffffff",
+            "surface-container": "#f7ece4",
+            "tertiary-fixed-dim": "#acc7ff",
+            "on-tertiary-container": "#98baff",
+            "primary-fixed": "#ffdbd0",
+            "inverse-primary": "#ffb59f",
+            "outline": "#8b716a",
+            "on-error": "#ffffff",
+            "surface-tint": "#a43d1b",
+            "tertiary-fixed": "#d7e2ff",
+            "primary-fixed-dim": "#ffb59f",
+            "on-tertiary-fixed": "#001a40",
+            "error": "#ba1a1a",
+            "surface-bright": "#fff8f4",
+            "on-surface": "#201b16",
+            "outline-variant": "#dec0b8",
+            "primary": "#641800",
+            "on-primary-container": "#ffa286",
+            "surface-variant": "#ebe1d9",
+            "inverse-on-surface": "#faefe7",
+            "on-secondary-fixed": "#2a1711",
+            "on-secondary-fixed-variant": "#594139",
+            "on-tertiary-fixed-variant": "#004491",
+            "surface-container-low": "#fdf2ea",
+            "secondary": "#735850",
+            "inverse-surface": "#352f2a",
+            "on-primary": "#ffffff",
+            "primary-container": "#882907",
+            "on-primary-fixed": "#3a0a00",
+            "error-container": "#ffdad6",
+            "on-background": "#201b16",
+            "surface-container-high": "#f1e6de",
+            "surface": "#fff8f4",
+            "background": "#fff8f4",
+            "secondary-container": "#ffdbd0",
+            "on-surface-variant": "#57423c",
+            "tertiary-container": "#004898",
+            "on-error-container": "#93000a",
+            "secondary-fixed": "#ffdbd0",
+            "on-secondary-container": "#795e56",
+            "on-primary-fixed-variant": "#832604",
+            "on-tertiary": "#ffffff",
+            "secondary-fixed-dim": "#e1bfb5"
+          },
+          "borderRadius": {
+            "DEFAULT": "0.25rem",
+            "lg": "0.5rem",
+            "xl": "0.75rem",
+            "full": "9999px"
+          },
+          "spacing": {
+            "space-md": "1rem",
+            "space-xs": "0.25rem",
+            "gutter": "1.5rem",
+            "space-lg": "1.5rem",
+            "space-xl": "2.5rem",
+            "space-sm": "0.5rem",
+            "margin": "3rem"
+          },
+          "fontFamily": {
+            "body-sm": [
+              "Raleway"
+            ],
+            "label-lg": [
+              "Raleway"
+            ],
+            "display-xl": [
+              "Bodoni Moda"
+            ],
+            "body-lg": [
+              "Raleway"
+            ],
+            "headline-sm": [
+              "Bodoni Moda"
+            ],
+            "headline-md": [
+              "Bodoni Moda"
+            ],
+            "quote-client": [
+              "Gelasio"
+            ],
+            "label-sm": [
+              "Raleway"
+            ],
+            "headline-lg": [
+              "Bodoni Moda"
+            ],
+            "label-md": [
+              "Raleway"
+            ],
+            "quote-editorial": [
+              "Gelasio"
+            ],
+            "body-md": [
+              "Raleway"
+            ]
+          },
+          "fontSize": {
+            "body-sm": [
+              "13px",
+              {
+                "lineHeight": "20px",
+                "fontWeight": "400"
+              }
+            ],
+            "label-lg": [
+              "14px",
+              {
+                "lineHeight": "20px",
+                "letterSpacing": "0.01em",
+                "fontWeight": "600"
+              }
+            ],
+            "display-xl": [
+              "48px",
+              {
+                "lineHeight": "56px",
+                "letterSpacing": "-0.02em",
+                "fontWeight": "500"
+              }
+            ],
+            "body-lg": [
+              "16px",
+              {
+                "lineHeight": "26px",
+                "fontWeight": "400"
+              }
+            ],
+            "headline-sm": [
+              "22px",
+              {
+                "lineHeight": "30px",
+                "fontWeight": "500"
+              }
+            ],
+            "headline-md": [
+              "28px",
+              {
+                "lineHeight": "36px",
+                "letterSpacing": "-0.01em",
+                "fontWeight": "500"
+              }
+            ],
+            "quote-client": [
+              "15px",
+              {
+                "lineHeight": "24px",
+                "fontWeight": "400"
+              }
+            ],
+            "label-sm": [
+              "11px",
+              {
+                "lineHeight": "14px",
+                "letterSpacing": "0.02em",
+                "fontWeight": "500"
+              }
+            ],
+            "headline-lg": [
+              "36px",
+              {
+                "lineHeight": "44px",
+                "letterSpacing": "-0.015em",
+                "fontWeight": "500"
+              }
+            ],
+            "label-md": [
+              "12px",
+              {
+                "lineHeight": "16px",
+                "letterSpacing": "0.02em",
+                "fontWeight": "600"
+              }
+            ],
+            "quote-editorial": [
+              "18px",
+              {
+                "lineHeight": "28px",
+                "fontWeight": "400"
+              }
+            ],
+            "body-md": [
+              "14px",
+              {
+                "lineHeight": "22px",
+                "fontWeight": "400"
+              }
+            ]
+          }
+        }
+      }
+    }
+  </script>
+<style>
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 300, 'GRAD' 0, 'opsz' 20;
+      font-size: 20px;
+      line-height: 1;
+      vertical-align: middle;
+    }
+
+    input[type="range"].stationery-slider {
+      -webkit-appearance: none;
+      appearance: none;
+      height: 4px;
+      background: #e3d8d0;
+      border-radius: 9999px;
+      outline: none;
+    }
+
+    input[type="range"].stationery-slider::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 18px;
+      height: 18px;
+      border-radius: 9999px;
+      background: #882907;
+      border: 2px solid #fff8f4;
+      box-shadow: 0 2px 6px rgba(136, 41, 7, 0.25);
+      cursor: pointer;
+      transition: transform 0.15s ease;
+    }
+
+    input[type="range"].stationery-slider::-webkit-slider-thumb:hover {
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+<body class="bg-surface-container text-on-surface font-body-md text-body-md antialiased selection:bg-primary-fixed selection:text-on-primary-fixed">
+<div class="min-h-screen w-full max-w-[1440px] mx-auto flex relative">
+<!-- Left Sidebar (248px) -->
+<aside class="w-[248px] shrink-0 bg-surface-bright border-r border-outline/20 flex flex-col justify-between py-space-lg px-space-md min-h-screen">
+<div class="space-y-space-lg">
+<!-- Wordmark -->
+<div class="px-space-sm pt-space-xs">
+<a class="font-headline-sm text-headline-sm text-on-surface tracking-tight block" href="#">BriefReady</a>
+</div>
+<!-- Primary CTA -->
+<div>
+<button class="w-full bg-primary-container text-on-primary rounded-full py-2.5 px-space-md font-label-lg text-label-lg flex items-center justify-center gap-space-sm hover:bg-primary transition-colors duration-150" type="button">
+<span class="material-symbols-outlined">add</span>
+<span>New request</span>
+</button>
+</div>
+<!-- Primary Navigation -->
+<nav aria-label="Main navigation" class="space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container/60 hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined">edit_document</span>
+<span>New request</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container/60 hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined">history</span>
+<span>History</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:bg-surface-container/60 hover:text-on-surface transition-colors" href="#">
+<span class="material-symbols-outlined">radar</span>
+<span>Radar</span>
+</a>
+<a aria-current="page" class="flex items-center gap-3 px-3 py-2.5 rounded-xl font-label-lg text-label-lg bg-surface-container text-primary-container" href="#">
+<span class="material-symbols-outlined">settings</span>
+<span>Settings</span>
+</a>
+</nav>
+<!-- Recent Requests -->
+<div class="pt-space-md border-t border-outline/20">
+<h2 class="px-3 mb-space-sm font-label-sm text-label-sm text-on-surface-variant uppercase tracking-wider">Recent</h2>
+<ul class="space-y-1">
+<li>
+<a class="block px-3 py-2 rounded-xl hover:bg-surface-container/60 transition-colors" href="#">
+<div class="font-body-md text-body-md text-on-surface truncate">Bakery website</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Waiting 2/9</div>
+</a>
+</li>
+<li>
+<a class="block px-3 py-2 rounded-xl hover:bg-surface-container/60 transition-colors" href="#">
+<div class="font-body-md text-body-md text-on-surface truncate">Logo refresh</div>
+<div class="font-label-sm text-label-sm text-primary-container">Brief ready 8/9</div>
+</a>
+</li>
+<li>
+<a class="block px-3 py-2 rounded-xl hover:bg-surface-container/60 transition-colors" href="#">
+<div class="font-body-md text-body-md text-on-surface truncate">Saturday market poster</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant">Agreed 9/9</div>
+</a>
+</li>
+</ul>
+</div>
+</div>
+<!-- User Footer -->
+<div class="pt-space-md border-t border-outline/20 px-3">
+<p class="font-label-md text-label-md text-on-surface-variant">Elena Vance · Design Lead</p>
+</div>
+</aside>
+<!-- Main Content Area (dimmed behind open confirmation dialog) -->
+<main class="flex-1 px-margin py-space-xl overflow-y-auto">
+<div class="max-w-[1120px] mx-auto">
+<!-- Page Title -->
+<header class="mb-space-xl">
+<h1 class="font-headline-lg text-headline-lg text-on-surface">Settings</h1>
+</header>
+<!-- Two-Column Layout -->
+<div class="grid grid-cols-12 gap-gutter items-start">
+<!-- Left Sub-Nav -->
+<nav aria-label="Settings sections" class="col-span-3 space-y-1 sticky top-space-xl">
+<a class="block px-3 py-2 rounded-xl font-label-lg text-label-lg text-primary-container bg-surface-bright border border-outline/20" href="#reading-motion">
+              Reading &amp; motion
+            </a>
+<a class="block px-3 py-2 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-bright/60 transition-colors" href="#privacy">
+              Privacy
+            </a>
+<a class="block px-3 py-2 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-bright/60 transition-colors" href="#install">
+              Install
+            </a>
+<a class="block px-3 py-2 rounded-xl font-label-lg text-label-lg text-on-surface-variant hover:text-on-surface hover:bg-surface-bright/60 transition-colors" href="#about">
+              About
+            </a>
+</nav>
+<!-- Right Content Cards -->
+<div class="col-span-9 space-y-space-lg">
+<!-- 1. Reading & motion -->
+<section class="bg-surface-bright rounded-[20px] border border-outline/20 p-space-lg" id="reading-motion">
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-space-md">Reading &amp; motion</h2>
+<div class="divide-y divide-outline/20">
+<!-- Reduce motion toggle -->
+<div class="py-space-md first:pt-0 flex items-center justify-between gap-space-md">
+<div>
+<div class="font-label-lg text-label-lg text-on-surface">Reduce motion</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Minimize transitions and page movement across BriefReady.</p>
+</div>
+<button aria-checked="false" class="w-12 h-7 rounded-full bg-surface-container border border-outline/25 shadow-inner p-1 transition-colors duration-200 flex items-center cursor-pointer shrink-0" id="reduce-motion-toggle" role="switch" type="button">
+<span class="w-5 h-5 rounded-full bg-surface-bright border border-outline/20 shadow-sm transform transition-transform duration-200 translate-x-0"></span>
+</button>
+</div>
+<!-- Text size slider + Gelasio preview -->
+<div class="py-space-md last:pb-0 space-y-space-md">
+<div class="flex items-center justify-between gap-space-md">
+<div>
+<div class="font-label-lg text-label-lg text-on-surface">Text size</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Adjust the reading size for client quotes and briefs.</p>
+</div>
+<span class="font-label-md text-label-md text-primary-container bg-surface-container px-2.5 py-1 rounded-full border border-outline/20" id="text-size-value">17px</span>
+</div>
+<div class="flex items-center gap-space-md">
+<span class="font-label-sm text-label-sm text-on-surface-variant">14px</span>
+<input class="stationery-slider flex-1" id="text-size-slider" max="22" min="14" type="range" value="17"/>
+<span class="font-label-sm text-label-sm text-on-surface-variant">22px</span>
+</div>
+<div class="bg-surface-container-low rounded-[14px] border border-outline/20 p-space-md">
+<div class="font-label-sm text-label-sm text-on-surface-variant mb-1">Live preview</div>
+<p class="font-quote-client text-on-surface leading-relaxed" id="text-size-preview" style="font-size: 17px;">
+                      “We need a modern website for our bakery.”
+                    </p>
+</div>
+</div>
+</div>
+</section>
+<!-- 2. Privacy -->
+<section class="bg-surface-bright rounded-[20px] border border-outline/20 p-space-lg" id="privacy">
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-space-md">Privacy</h2>
+<div class="divide-y divide-outline/20">
+<div class="py-space-md first:pt-0 space-y-space-xs">
+<p class="font-body-md text-body-md text-on-surface">Your requests stay on this device.</p>
+<p class="font-body-md text-body-md text-on-surface-variant">Share links contain the brief. Anyone with the link can read it.</p>
+</div>
+<div class="pt-space-md flex items-center justify-between gap-space-md">
+<div>
+<div class="font-label-lg text-label-lg text-on-surface">Clear saved data</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant mt-0.5">Remove all local requests and draft briefs from this browser.</p>
+</div>
+<button class="rounded-full border border-error text-error px-space-lg py-2 font-label-lg text-label-lg hover:bg-error-container/40 transition-colors shrink-0" id="open-clear-dialog" type="button">
+                    Clear all history
+                  </button>
+</div>
+</div>
+</section>
+<!-- 3. Install -->
+<section class="bg-surface-bright rounded-[20px] border border-outline/20 p-space-lg" id="install">
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-space-md">Install</h2>
+<div class="flex items-center justify-between gap-space-md">
+<p class="font-body-md text-body-md text-on-surface-variant">Add BriefReady to your home screen or dock</p>
+<button class="rounded-full border border-outline/20 bg-surface-container text-on-surface px-space-lg py-2 font-label-lg text-label-lg hover:bg-surface-container-high transition-colors shrink-0 flex items-center gap-space-sm" type="button">
+<span class="material-symbols-outlined">install_desktop</span>
+<span>Install</span>
+</button>
+</div>
+</section>
+<!-- 4. About -->
+<section class="bg-surface-bright rounded-[20px] border border-outline/20 p-space-lg" id="about">
+<h2 class="font-headline-sm text-headline-sm text-on-surface mb-space-md">About</h2>
+<div class="divide-y divide-outline/20">
+<div class="py-space-md first:pt-0 flex items-center justify-between">
+<a class="font-label-lg text-label-lg text-primary-container hover:underline flex items-center gap-1.5" href="#">
+<span>How BriefReady decides</span>
+<span class="material-symbols-outlined">arrow_outward</span>
+</a>
+<span class="font-body-sm text-body-sm text-on-surface-variant">Version 1.0</span>
+</div>
+<div class="pt-space-md">
+<a class="font-label-lg text-label-lg text-on-surface hover:text-primary-container transition-colors" href="#">
+                    View all 6 system states →
+                  </a>
+</div>
+</div>
+</section>
+</div>
+</div>
+</div>
+</main>
+<!-- Dimmed Backdrop + Open Confirmation Dialog -->
+<div class="fixed inset-0 z-50 bg-on-surface/30 backdrop-blur-[1px] flex items-center justify-center p-space-lg" id="confirmation-backdrop">
+<div aria-labelledby="dialog-message" aria-modal="true" class="w-full max-w-[440px] bg-surface-bright rounded-[28px] border border-outline/20 p-space-xl shadow-[0_24px_48px_-12px_rgba(215,195,181,0.75)]" role="dialog">
+<p class="font-headline-sm text-headline-sm text-on-surface mb-space-xl" id="dialog-message">
+          Delete all saved requests? This cannot be undone.
+        </p>
+<div class="flex items-center justify-end gap-space-md">
+<button class="rounded-full border border-outline/20 bg-surface-bright text-on-surface px-space-lg py-2.5 font-label-lg text-label-lg hover:bg-surface-container transition-colors" id="cancel-delete-btn" type="button">
+            Cancel
+          </button>
+<button class="rounded-full bg-error text-on-error px-space-lg py-2.5 font-label-lg text-label-lg hover:bg-on-error-container transition-colors" id="confirm-delete-btn" type="button">
+            Delete all
+          </button>
+</div>
+</div>
+</div>
+</div>
+<script>
+    // Interactive Reduce Motion toggle
+    const motionToggle = document.getElementById('reduce-motion-toggle');
+    if (motionToggle) {
+      motionToggle.addEventListener('click', () => {
+        const isChecked = motionToggle.getAttribute('aria-checked') === 'true';
+        motionToggle.setAttribute('aria-checked', String(!isChecked));
+        const knob = motionToggle.querySelector('span');
+        if (!isChecked) {
+          motionToggle.classList.remove('bg-surface-container');
+          motionToggle.classList.add('bg-primary-container');
+          knob.classList.add('translate-x-5');
+        } else {
+          motionToggle.classList.add('bg-surface-container');
+          motionToggle.classList.remove('bg-primary-container');
+          knob.classList.remove('translate-x-5');
+        }
+      });
+    }
+
+    // Interactive Text Size slider
+    const slider = document.getElementById('text-size-slider');
+    const sizeLabel = document.getElementById('text-size-value');
+    const preview = document.getElementById('text-size-preview');
+    if (slider && sizeLabel && preview) {
+      slider.addEventListener('input', (e) => {
+        const val = e.target.value;
+        sizeLabel.textContent = `${val}px`;
+        preview.style.fontSize = `${val}px`;
+      });
+    }
+
+    // Confirmation dialog controls
+    const backdrop = document.getElementById('confirmation-backdrop');
+    const openBtn = document.getElementById('open-clear-dialog');
+    const cancelBtn = document.getElementById('cancel-delete-btn');
+    const confirmBtn = document.getElementById('confirm-delete-btn');
+
+    if (openBtn && backdrop) {
+      openBtn.addEventListener('click', () => backdrop.classList.remove('hidden'));
+    }
+    if (cancelBtn && backdrop) {
+      cancelBtn.addEventListener('click', () => backdrop.classList.add('hidden'));
+    }
+    if (confirmBtn && backdrop) {
+      confirmBtn.addEventListener('click', () => backdrop.classList.add('hidden'));
+    }
+  </script>
+</body></html>
